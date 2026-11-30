@@ -2,1781 +2,2024 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>蔡倫AI - 現代版蔡倫・AI 數位造紙工坊</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>3D 互動電子書與電子相簿製作工作站</title>
 <style>
   :root {
-    --paper-bg: #f6f1e7;
-    --paper-card: #fcf9f2;
-    --paper-deep: #ece2cf;
-    --paper-edge: #dfd2bc;
-    --wood-dark: #5c3d28;
-    --wood-mid: #8c5a32;
-    --wood-light: #ad7b54;
-    --ink-main: #231f20;
-    --ink-sub: #4a4643;
-    --ink-muted: #75706c;
-    --cinnabar: #b82924;
-    --cinnabar-dark: #8e1e19;
-    --cinnabar-tint: rgba(184, 41, 36, 0.09);
-    --bamboo-green: #4a6b53;
-    --bamboo-dark: #344f3c;
-    --bamboo-tint: rgba(74, 107, 83, 0.11);
-    --gold-accent: #b38942;
-    --shadow-soft: 0 8px 24px rgba(38, 28, 18, 0.08);
-    --shadow-hover: 0 16px 36px rgba(38, 28, 18, 0.15);
-    --calligraphy-font: "LXGW WenKai TC", "BiauKai", "DFKai-SB", "標楷體", "KaiTi", "Noto Serif TC", serif;
+    --bg-dark: #0f172a;
+    --panel-bg: rgba(15, 23, 42, 0.94);
+    --accent: #38bdf8;
+    --accent-hover: #0284c7;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-subtle: rgba(148, 163, 184, 0.25);
   }
-
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     -webkit-tap-highlight-color: transparent;
   }
-
-  body {
-    background-color: var(--paper-bg);
-    background-image:
-      radial-gradient(rgba(179, 137, 66, 0.09) 1px, transparent 0),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23917e63' stroke-opacity='0.12' stroke-width='0.9'%3E%3Cpath d='M14 38c22-8 40 10 62 2M158 22c18 11 34-6 56 6M32 136c26 5 46-12 70-3M142 174c24-10 48 8 74-4M74 226c30-6 52 11 82 2'/%3E%3Cpath d='M95 55q12-10 24 0t24 0' stroke-opacity='0.07'/%3E%3Cpath d='M18 195q14-9 28 0t28 0' stroke-opacity='0.07'/%3E%3Ccircle cx='52' cy='76' r='0.9' fill='%238c765a' fill-opacity='0.18'/%3E%3Ccircle cx='206' cy='108' r='1.1' fill='%238c765a' fill-opacity='0.16'/%3E%3Ccircle cx='112' cy='192' r='0.8' fill='%238c765a' fill-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 32px 32px, 260px 260px;
-    color: var(--ink-main);
-    font-family: "Noto Serif TC", "PMingLiU", "PingFang TC", "Microsoft JhengHei", serif;
-    line-height: 1.65;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .sans {
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+    color: var(--text-main);
     font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
-  }
-
-  .top-bar {
-    background: rgba(252, 249, 242, 0.96);
-    backdrop-filter: blur(8px);
-    border-bottom: 1.5px solid var(--paper-edge);
-    position: sticky;
-    top: 0;
-    z-index: 90;
-    padding: 9px 16px;
-    box-shadow: 0 2px 12px rgba(45, 34, 20, 0.05);
-  }
-  .top-bar-inner {
-    max-width: 1260px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 10px;
-  }
-  .header-left {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-  }
-  .header-center {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-  }
-
-  .seal-mini {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #ffffff;
-    color: var(--cinnabar);
-    border: 1.5px solid rgba(184, 41, 36, 0.5);
-    font-size: 12.5px;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 999px;
-    letter-spacing: 0.5px;
-    font-family: "Microsoft JhengHei", sans-serif;
-    box-shadow: 0 2px 6px rgba(184, 41, 36, 0.08);
-    white-space: nowrap;
-  }
-
-  .cailun-ai-stamp {
-    display: inline-grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    width: 54px;
-    height: 54px;
-    background: linear-gradient(145deg, #c7302a, #9c1d18);
-    color: #fffaf3;
-    border: 1.5px solid #7f1713;
-    border-radius: 9px;
-    padding: 4px;
-    box-shadow:
-      0 4px 12px rgba(184, 41, 36, 0.3),
-      inset 0 0 0 1.5px rgba(255, 250, 243, 0.7);
-    transform: rotate(-3deg);
-    flex-shrink: 0;
     user-select: none;
-    font-family: var(--calligraphy-font);
   }
-  .cailun-ai-stamp span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1;
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
-  }
-  .cailun-ai-stamp span.latin-glyph {
-    font-family: var(--calligraphy-font);
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 0;
+  input, textarea, select {
+    user-select: text;
+    font-family: inherit;
   }
 
-  .btn {
-    appearance: none;
-    border: 1px solid var(--paper-edge);
-    background: var(--paper-card);
-    color: var(--ink-main);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: all 0.2s ease;
-    text-decoration: none;
-    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
-    white-space: nowrap;
+  body.reader-only .edit-only {
+    display: none !important;
   }
-  .btn:hover {
-    border-color: var(--bamboo-green);
-    color: var(--bamboo-dark);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(74, 107, 83, 0.16);
+  body.reader-only .book-title-btn {
+    cursor: default;
+    border-color: rgba(148, 163, 184, 0.25);
+    background: rgba(30, 41, 59, 0.65);
   }
-  .btn:active { transform: translateY(0); }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--bamboo-green), var(--bamboo-dark));
-    border-color: var(--bamboo-dark);
-    color: #fff;
+  body.reader-only .book-title-btn:hover {
+    border-color: rgba(148, 163, 184, 0.25);
+    background: rgba(30, 41, 59, 0.65);
   }
-  .btn-primary:hover {
-    background: var(--bamboo-dark);
-    color: #fff;
-  }
-  .btn-cinnabar {
-    background: linear-gradient(135deg, var(--cinnabar), var(--cinnabar-dark));
-    border-color: var(--cinnabar-dark);
-    color: #fffaf3;
-  }
-  .btn-cinnabar:hover {
-    background: var(--cinnabar-dark);
-    color: #fff;
-  }
-  .btn-sm {
+
+  #topbar {
+    position: fixed;
+    top: env(safe-area-inset-top, 0);
+    left: 0;
+    right: 0;
+    min-height: 54px;
     padding: 6px 12px;
-    font-size: 12.5px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    z-index: 100;
+    transition: transform 0.3s ease, opacity 0.3s ease;
   }
-
-  .hero {
-    max-width: 1260px;
-    margin: 18px auto 18px;
-    padding: 0 18px;
-    width: 100%;
-  }
-  .hero-scroll {
-    background: linear-gradient(180deg, #fcf9f2 0%, #f5ede0 100%);
-    border: 1.5px solid #d8c8ae;
-    border-radius: 16px;
-    box-shadow: var(--shadow-soft);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .scroll-roller {
-    height: 11px;
-    background: linear-gradient(90deg, var(--wood-dark) 0%, var(--wood-light) 15%, var(--wood-mid) 50%, var(--wood-light) 85%, var(--wood-dark) 100%);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
-  }
-  .scroll-roller.bottom {
-    border-bottom: none;
-    border-top: 1px solid rgba(0, 0, 0, 0.25);
-  }
-
-  .corner-ornament {
-    position: absolute;
-    width: 28px;
-    height: 28px;
+  #topbar.hidden-bar {
+    transform: translateY(-110%);
+    opacity: 0;
     pointer-events: none;
-    opacity: 0.42;
-    z-index: 3;
   }
-  .corner-ornament.tl { top: 15px; left: 10px; }
-  .corner-ornament.tr { top: 15px; right: 10px; transform: scaleX(-1); }
-  .corner-ornament.bl { bottom: 15px; left: 10px; transform: scaleY(-1); }
-  .corner-ornament.br { bottom: 15px; right: 10px; transform: scale(-1, -1); }
-
-  .banner-illustration {
-    width: 100%;
-    background: linear-gradient(180deg, #efe5d3 0%, #f9f5ec 100%);
-    border-bottom: 1px solid var(--paper-edge);
-    position: relative;
-    overflow: hidden;
-  }
-  .banner-illustration svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 215px;
-  }
-
-  .hero-body {
-    padding: 22px 24px;
-    position: relative;
-    z-index: 2;
+  .brand-area {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 8px;
-  }
-  .couplet-line {
-    font-family: var(--calligraphy-font);
-    font-size: clamp(21px, 4.2vw, 32px);
-    font-weight: 700;
-    color: var(--cinnabar);
-    letter-spacing: clamp(3px, 0.8vw, 7px);
-    padding-left: clamp(3px, 0.8vw, 7px);
-    line-height: 1.45;
-    white-space: nowrap;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
-  }
-  .couplet-line .en-ai {
-    letter-spacing: 1.5px;
-    margin: 0 4px 0 1px;
-    font-weight: 700;
-  }
-
-  .controls-section {
-    max-width: 1260px;
-    margin: 0 auto 20px;
-    padding: 0 18px;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .search-row {
-    display: flex;
-    gap: 10px;
-    align-items: center;
+    gap: 6px;
+    min-width: 0;
     flex-wrap: wrap;
   }
-  .search-box {
-    flex: 1;
-    min-width: 220px;
-    position: relative;
-  }
-  .search-box input {
-    width: 100%;
-    padding: 10px 14px 10px 40px;
-    border-radius: 10px;
-    border: 1.5px solid #d5c5ab;
-    background: var(--paper-card);
-    color: var(--ink-main);
+  .book-title-btn {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #e0f2fe;
     font-size: 14px;
-    font-family: "Microsoft JhengHei", sans-serif;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .search-box input:focus {
-    outline: none;
-    border-color: var(--bamboo-green);
-    box-shadow: 0 0 0 3px var(--bamboo-tint);
-  }
-  .search-icon {
-    position: absolute;
-    left: 13px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 15px;
-    opacity: 0.7;
-    pointer-events: none;
-  }
-  .stats-pill {
-    font-size: 13px;
     font-weight: 700;
-    color: var(--ink-sub);
-    background: var(--paper-card);
-    border: 1px solid #d5c5ab;
-    padding: 9px 14px;
-    border-radius: 10px;
-    font-family: "Microsoft JhengHei", sans-serif;
-    white-space: nowrap;
-  }
-
-  .category-tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .tab-btn {
-    appearance: none;
-    border: 1px solid #d5c5ab;
-    background: var(--paper-card);
-    color: var(--ink-sub);
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition: all 0.2s ease;
-    font-family: "Microsoft JhengHei", sans-serif;
-  }
-  .tab-btn:hover {
-    border-color: var(--cinnabar);
-    color: var(--cinnabar);
-  }
-  .tab-btn.active {
-    background: var(--cinnabar);
-    border-color: var(--cinnabar);
-    color: #fffaf3;
-    box-shadow: 0 4px 12px rgba(184, 41, 36, 0.25);
-  }
-  .tab-count {
-    font-size: 11.5px;
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: rgba(35, 31, 32, 0.08);
-    color: inherit;
-  }
-  .tab-btn.active .tab-count {
-    background: rgba(255, 255, 255, 0.25);
-    color: #fff;
-  }
-
-  .main-grid-wrap {
-    max-width: 1260px;
-    margin: 0 auto 38px;
-    padding: 0 18px;
-    width: 100%;
-    flex: 1;
-  }
-  .apps-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-  .app-card {
-    background: linear-gradient(180deg, #fcf9f2 0%, #f5ede0 100%);
-    border: 1px solid #d7c7ad;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: var(--shadow-soft);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    position: relative;
+    padding: 5px 10px;
+    border-radius: 8px;
+    max-width: 230px;
     overflow: hidden;
-  }
-  .app-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-hover);
-    border-color: var(--gold-accent);
-  }
-
-  .card-roller-top,
-  .card-roller-bottom {
-    height: 8px;
-    background: linear-gradient(90deg, var(--wood-dark) 0%, var(--wood-light) 18%, var(--wood-mid) 50%, var(--wood-light) 82%, var(--wood-dark) 100%);
-  }
-  .card-roller-top { border-bottom: 1px solid rgba(0, 0, 0, 0.2); }
-  .card-roller-bottom { border-top: 1px solid rgba(0, 0, 0, 0.2); }
-
-  .card-watermark {
-    position: absolute;
-    top: 14px;
-    right: 12px;
-    width: 68px;
-    height: 68px;
-    opacity: 0.11;
-    pointer-events: none;
-    color: var(--bamboo-green);
-  }
-
-  .card-inner {
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex: 1;
-    gap: 14px;
-  }
-  .card-top {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .card-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .cat-seal {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--cinnabar);
-    background: var(--cinnabar-tint);
-    border: 1px solid rgba(184, 41, 36, 0.38);
-    padding: 3px 10px;
-    border-radius: 5px;
-    font-family: "Microsoft JhengHei", sans-serif;
   }
-  .scroll-no {
-    font-size: 11.5px;
-    color: var(--ink-muted);
-    font-weight: 700;
+  .book-title-btn:hover {
+    border-color: #38bdf8;
+    background: rgba(2, 132, 199, 0.25);
   }
-  .app-title {
-    font-size: 18.5px;
-    font-weight: 900;
-    color: var(--ink-main);
-    line-height: 1.35;
+  .badge {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.2);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    white-space: nowrap;
   }
-  .app-desc {
-    font-size: 14px;
-    color: var(--ink-sub);
-    line-height: 1.65;
-    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+  .badge.album-badge {
+    background: rgba(244, 114, 182, 0.2);
+    color: #f9a8d4;
+    border-color: rgba(244, 114, 182, 0.45);
   }
-  .tag-list {
+  .toolbar-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 2px;
+    align-items: center;
+    gap: 5px;
   }
-  .tag-chip {
-    font-size: 12px;
-    color: var(--bamboo-dark);
-    background: var(--bamboo-tint);
-    border: 1px solid rgba(74, 107, 83, 0.28);
-    padding: 2px 9px;
-    border-radius: 6px;
-    font-family: "Microsoft JhengHei", sans-serif;
-    font-weight: 600;
-  }
-  .card-actions {
-    padding-top: 12px;
-    border-top: 1px dashed #d5c5ab;
-    display: grid;
-    grid-template-columns: 1.25fr 1fr 1fr;
-    gap: 7px;
-  }
-  .card-actions .btn {
-    padding: 8px 6px;
+  button, .btn-label {
+    appearance: none;
+    border: 1px solid var(--border-subtle);
+    background: rgba(30, 41, 59, 0.88);
+    color: var(--text-main);
+    padding: 5px 10px;
+    border-radius: 8px;
     font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  button:hover, .btn-label:hover {
+    background: rgba(51, 65, 85, 0.95);
+    border-color: var(--accent);
+  }
+  button:active, .btn-label:active {
+    transform: scale(0.97);
+  }
+  button.primary, .btn-label.primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: #38bdf8;
+    color: #fff;
+  }
+  button.success {
+    background: linear-gradient(135deg, #059669, #10b981);
+    border-color: #34d399;
+    color: #fff;
+  }
+  button.warn {
+    background: rgba(180, 83, 9, 0.85);
+    border-color: rgba(251, 191, 36, 0.5);
+    color: #fef3c7;
+  }
+  button.danger {
+    background: rgba(185, 28, 28, 0.78);
+    border-color: rgba(248, 113, 113, 0.5);
+  }
+  button.active-toggle {
+    background: rgba(56, 189, 248, 0.28);
+    border-color: #38bdf8;
+    color: #bae6fd;
   }
 
-  .empty-state {
-    grid-column: 1 / -1;
-    background: var(--paper-card);
-    border: 1.5px dashed #d5c5ab;
-    border-radius: 14px;
-    padding: 44px 20px;
+  #stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 108px 46px 56px 46px;
+    perspective: 2400px;
+    overflow: hidden;
+  }
+  body.reader-only #stage {
+    padding-top: 72px;
+  }
+  body.clean-mode #stage {
+    padding: 12px 16px;
+  }
+
+  #book-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 1480px;
+    max-height: 860px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+  }
+
+  #book-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #111827;
+    border-radius: 10px;
+    box-shadow:
+      0 25px 60px rgba(0, 0, 0, 0.75),
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 0 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    transform-style: preserve-3d;
+    cursor: zoom-in;
+  }
+  #book-card.zoomed { cursor: grab; }
+  #book-card.zoomed:active { cursor: grabbing; }
+
+  #spine-shadow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 44px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      90deg,
+      rgba(0,0,0,0) 0%,
+      rgba(0,0,0,0.22) 38%,
+      rgba(0,0,0,0.48) 50%,
+      rgba(0,0,0,0.22) 62%,
+      rgba(0,0,0,0) 100%
+    );
+    pointer-events: none;
+    z-index: 15;
+    transition: opacity 0.25s;
+  }
+  body.single-layout #spine-shadow {
+    opacity: 0;
+  }
+
+  #page-viewport {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center center;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #page-viewport.no-transition {
+    transition: none !important;
+  }
+
+  #current-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    transition: filter 0.3s ease;
+  }
+  .enhance-on #current-image,
+  .enhance-on .flip-face img {
+    filter: contrast(1.14) saturate(1.12) brightness(0.96);
+  }
+
+  #empty-guide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
     text-align: center;
-    color: var(--ink-muted);
-    font-family: "Microsoft JhengHei", sans-serif;
+    background: radial-gradient(circle at center, rgba(30, 58, 138, 0.35), rgba(15, 23, 42, 0.92));
+    z-index: 20;
+    gap: 14px;
+  }
+  #empty-guide.visible {
+    display: flex;
+  }
+  .guide-card {
+    max-width: 560px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1.5px dashed #38bdf8;
+    border-radius: 16px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  .guide-card h2 {
+    font-size: 20px;
+    color: #e0f2fe;
+  }
+  .guide-card p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  #flip-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+    perspective: 2400px;
+    display: none;
+  }
+  .flip-leaf {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.68s cubic-bezier(0.32, 0.04, 0.22, 1);
+  }
+  .flip-leaf.right-half {
+    left: 50%;
+    transform-origin: left center;
+  }
+  .flip-leaf.left-half {
+    left: 0;
+    transform-origin: right center;
+  }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    overflow: hidden;
+    background: #0f172a;
+  }
+  .flip-face img {
+    position: absolute;
+    top: 0;
+    width: 200%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .flip-leaf.right-half .flip-front img { left: -100%; }
+  .flip-leaf.right-half .flip-back { transform: rotateY(180deg); }
+  .flip-leaf.right-half .flip-back img { left: 0; }
+
+  .flip-leaf.left-half .flip-front img { left: 0; }
+  .flip-leaf.left-half .flip-back { transform: rotateY(180deg); }
+  .flip-leaf.left-half .flip-back img { left: -100%; }
+
+  .flip-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(255,255,255,0.12), rgba(0,0,0,0.35));
+    opacity: 0.45;
+  }
+
+  .nav-arrow {
+    position: fixed;
+    top: 52%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 74px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #f8fafc;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 90;
+    backdrop-filter: blur(6px);
+    transition: all 0.2s;
+  }
+  .nav-arrow:hover {
+    background: rgba(2, 132, 199, 0.88);
+    border-color: #7dd3fc;
+  }
+  #prev-btn { left: 8px; }
+  #next-btn { right: 8px; }
+
+  #bottombar {
+    position: fixed;
+    bottom: env(safe-area-inset-bottom, 0);
+    left: 0;
+    right: 0;
+    height: 50px;
+    padding: 0 12px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    z-index: 100;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  #bottombar.hidden-bar {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  #page-info {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 42vw;
+  }
+  #progress-wrap {
+    flex: 1;
+    max-width: 360px;
+    display: flex;
+    align-items: center;
+  }
+  #page-slider {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+
+  #restore-ui-btn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 120;
+    display: none;
+    background: rgba(15, 23, 42, 0.85);
+    border-color: #38bdf8;
+  }
+  body.clean-mode #restore-ui-btn {
+    display: inline-flex;
   }
 
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(35, 31, 32, 0.65);
-    backdrop-filter: blur(4px);
-    z-index: 200;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(6px);
+    z-index: 220;
     display: none;
     align-items: center;
     justify-content: center;
     padding: 16px;
-    overflow-y: auto;
   }
-  .modal-backdrop.open { display: flex; }
-  .modal-panel {
-    background: var(--paper-card);
-    border: 1.5px solid #d5c5ab;
-    border-radius: 16px;
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-box {
     width: 100%;
-    max-width: 780px;
+    max-width: 580px;
     max-height: 88vh;
     overflow-y: auto;
-    padding: 22px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    background: #0f172a;
+    border: 1px solid #38bdf8;
+    border-radius: 14px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
   }
-  .modal-panel.narrow-panel {
-    max-width: 420px;
-    text-align: center;
-    align-items: center;
-  }
-  .modal-head {
-    width: 100%;
+  .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--paper-edge);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 10px;
   }
-  .modal-head h3 {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--ink-main);
-  }
-
-  .passcode-seal-icon {
-    width: 64px;
-    height: 64px;
-    background: var(--cinnabar);
-    color: #fffaf3;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    font-family: var(--calligraphy-font);
-    box-shadow: 0 8px 20px rgba(184, 41, 36, 0.28), inset 0 0 0 2px rgba(255,250,243,0.45);
-  }
-  .passcode-input-wrap {
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
-  }
-  .passcode-input {
-    width: 100%;
-    padding: 11px 44px 11px 14px;
-    border-radius: 10px;
-    border: 1.5px solid #d5c5ab;
-    background: #fff;
-    color: var(--ink-main);
-    font-size: 16px;
-    text-align: center;
-    font-weight: 700;
-    letter-spacing: 2px;
-    font-family: "Microsoft JhengHei", sans-serif;
-  }
-  .passcode-input.masked {
-    -webkit-text-security: disc;
-  }
-  .passcode-input:focus {
-    outline: none;
-    border-color: var(--cinnabar);
-    box-shadow: 0 0 0 3px var(--cinnabar-tint);
-  }
-  .toggle-mask-btn {
-    position: absolute;
-    right: 8px;
-    background: transparent;
-    border: none;
-    font-size: 18px;
-    cursor: pointer;
-    padding: 4px 6px;
-    border-radius: 6px;
-    line-height: 1;
-    color: var(--ink-sub);
-  }
-  .toggle-mask-btn:hover {
-    background: var(--paper-bg);
-  }
-  .passcode-error {
-    color: var(--cinnabar);
-    font-size: 13px;
-    font-weight: 700;
-    min-height: 20px;
-    font-family: "Microsoft JhengHei", sans-serif;
-  }
-
-  .qr-frame {
-    background: #fff;
-    padding: 16px;
-    border-radius: 12px;
-    border: 2px solid var(--cinnabar);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .qr-frame canvas {
-    display: block;
-    max-width: 100%;
-    height: auto;
-  }
-  .qr-url-box {
-    width: 100%;
-    background: var(--paper-bg);
-    border: 1px solid var(--paper-edge);
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 12.5px;
-    color: var(--bamboo-dark);
-    word-break: break-all;
-    font-family: monospace;
-  }
-
-  .sync-notice {
-    background: var(--cinnabar-tint);
-    border: 1px solid rgba(184, 41, 36, 0.32);
-    border-radius: 10px;
-    padding: 12px 14px;
+  .field-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    font-family: "Microsoft JhengHei", sans-serif;
+    gap: 6px;
   }
-  .sync-notice p {
+  .field-group label {
     font-size: 13px;
-    color: var(--ink-main);
-    line-height: 1.55;
-  }
-  .editor-form {
-    background: var(--paper-bg);
-    border: 1px solid var(--paper-edge);
-    border-radius: 12px;
-    padding: 16px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    font-family: "Microsoft JhengHei", sans-serif;
-  }
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .form-group.full { grid-column: 1 / -1; }
-  .form-group label {
-    font-size: 12.5px;
     font-weight: 700;
-    color: var(--ink-sub);
+    color: #bae6fd;
   }
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
+  .field-group input, .field-group select {
     width: 100%;
-    padding: 8px 11px;
+    padding: 9px 12px;
     border-radius: 8px;
-    border: 1px solid #d5c5ab;
-    background: #fff;
-    color: var(--ink-main);
-    font-size: 13.5px;
-    font-family: inherit;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 14px;
   }
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus {
+  .field-group input:focus, .field-group select:focus {
     outline: none;
-    border-color: var(--bamboo-green);
+    border-color: #38bdf8;
   }
 
-  .manage-list {
+  .export-option-card {
+    background: #1e293b;
+    border: 1.5px solid rgba(148, 163, 184, 0.35);
+    border-radius: 12px;
+    padding: 13px 14px;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    font-family: "Microsoft JhengHei", sans-serif;
+    transition: all 0.18s ease;
   }
-  .manage-item {
-    background: #fff;
-    border: 1px solid var(--paper-edge);
+  .export-option-card:hover {
+    border-color: #38bdf8;
+    background: rgba(2, 132, 199, 0.16);
+  }
+  .export-option-card strong {
+    font-size: 14.5px;
+    color: #e0f2fe;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .export-option-card p {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+  .export-card-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .export-card-btns button {
+    flex: 1;
+    min-width: 135px;
+    justify-content: center;
+    padding: 8px 10px;
+  }
+
+  .cloud-link-box {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    border-radius: 11px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cloud-link-box h4 {
+    font-size: 13.5px;
+    color: #6ee7b7;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cloud-link-box p {
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.55;
+  }
+  .cloud-input-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cloud-input-row input {
+    flex: 1;
+    min-width: 180px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 13px;
+  }
+
+  .publish-shelf-box {
+    background: rgba(2, 132, 199, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.45);
     border-radius: 10px;
     padding: 10px 12px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 7px;
   }
-  .manage-item-info {
-    flex: 1;
-    min-width: 200px;
-  }
-  .manage-item-info strong {
-    display: block;
-    font-size: 14px;
-    color: var(--ink-main);
-  }
-  .manage-item-info span {
+  .publish-shelf-box p {
     font-size: 12px;
-    color: var(--ink-muted);
+    color: #bae6fd;
+    line-height: 1.55;
   }
 
-  footer {
-    background: var(--paper-card);
-    border-top: 1.5px solid var(--paper-edge);
-    padding: 18px;
-    text-align: center;
-    font-size: 13.5px;
-    color: var(--ink-sub);
-    margin-top: auto;
-    font-family: var(--calligraphy-font);
+  .shelf-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .shelf-tab-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    background: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #cbd5e1;
+  }
+  .shelf-tab-btn.active {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: #38bdf8;
+    color: #fff;
+  }
+  .shelf-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .shelf-item {
+    background: #1e293b;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .shelf-item.current {
+    border-color: #38bdf8;
+    background: rgba(2, 132, 199, 0.18);
+  }
+  .shelf-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .shelf-meta {
+    min-width: 0;
+    flex: 1;
+  }
+  .shelf-meta strong {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: #f8fafc;
+  }
+  .shelf-meta span {
+    display: block;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+  .shelf-cloud-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    color: #6ee7b7;
+  }
+  .shelf-cloud-url {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    font-family: monospace;
+  }
+
+  #drawer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 50px;
+    max-height: 64vh;
+    background: rgba(15, 23, 42, 0.97);
+    border-top: 1px solid #38bdf8;
+    backdrop-filter: blur(12px);
+    z-index: 110;
+    display: none;
+    flex-direction: column;
+    padding: 12px 14px;
+    box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.65);
+  }
+  #drawer.open {
+    display: flex;
+  }
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .thumb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 10px;
+    overflow-y: auto;
+    padding-bottom: 6px;
+  }
+  .thumb-card {
+    background: #1e293b;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .thumb-card.active {
+    border-color: #38bdf8;
+    background: rgba(2, 132, 199, 0.22);
+  }
+  .thumb-card img {
+    width: 100%;
+    height: 86px;
+    object-fit: cover;
+    border-radius: 5px;
+    background: #0f172a;
+  }
+  .thumb-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .thumb-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+  }
+  .thumb-actions button {
+    padding: 3px 2px;
+    font-size: 11px;
+    justify-content: center;
   }
 
   #toast {
     position: fixed;
-    bottom: 26px;
+    top: 118px;
     left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--ink-main);
-    color: #fcfaf5;
-    padding: 10px 20px;
+    transform: translateX(-50%);
+    background: rgba(2, 132, 199, 0.96);
+    color: #fff;
+    padding: 8px 18px;
     border-radius: 999px;
-    font-size: 13.5px;
-    font-weight: 600;
-    font-family: "Microsoft JhengHei", sans-serif;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-    z-index: 400;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    z-index: 350;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.25s ease;
-    white-space: nowrap;
+    transition: opacity 0.25s;
+    max-width: 92vw;
+    text-align: center;
   }
-  #toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  #toast.show { opacity: 1; }
 
-  @media (max-width: 992px) {
-    .apps-grid { grid-template-columns: repeat(2, 1fr); }
+  #drop-zone-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 132, 199, 0.88);
+    border: 4px dashed #fff;
+    z-index: 400;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 800;
+    text-align: center;
+    padding: 20px;
   }
-  @media (max-width: 640px) {
-    .apps-grid { grid-template-columns: 1fr; }
-    .hero-body { padding: 18px 14px; gap: 6px; }
-    .couplet-line {
-      font-size: clamp(19px, 5.6vw, 24px);
-      letter-spacing: 3px;
-      padding-left: 3px;
-    }
-    .editor-form { grid-template-columns: 1fr; }
-    .card-actions { grid-template-columns: 1fr; }
-    .modal-backdrop {
-      align-items: flex-start;
-      padding-top: 16px;
-    }
-    .modal-panel {
-      max-height: 82vh;
-    }
+  #drop-zone-mask.active { display: flex; }
+
+  @media (max-width: 768px) {
+    #stage { padding: 126px 8px 54px 8px; }
+    body.reader-only #stage { padding-top: 96px; }
+    .nav-arrow { width: 32px; height: 52px; font-size: 17px; }
+    .book-title-btn { max-width: 155px; font-size: 13px; }
+    button, .btn-label { padding: 5px 8px; font-size: 11.5px; }
+    #page-info { max-width: 36vw; font-size: 11.5px; }
   }
 </style>
 </head>
-<body>
+<body class="enhance-on">
 
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="header-left">
-        <span class="seal-mini">63cepaper-dev</span>
+<div id="topbar">
+  <div class="brand-area">
+    <button class="book-title-btn" id="edit-book-btn" title="點擊修改名稱、類型（電子書/電子相簿）與畫質設定">
+      <span id="display-book-icon">📖</span>
+      <span id="display-book-title">未命名互動電子書</span>
+      <span class="edit-only" style="font-size:11px;opacity:0.8;">✏️</span>
+    </button>
+    <span class="badge" id="book-kind-badge">電子書</span>
+    <span class="badge" id="page-count-badge">0 頁</span>
+  </div>
+
+  <div class="toolbar-group">
+    <label class="btn-label primary edit-only" for="file-input" title="自動保畫質智慧瘦身匯入，支援先匯 1 張再陸續追加">
+      📷 拍照/匯入照片
+    </label>
+    <input type="file" id="file-input" class="edit-only" accept="image/*" multiple style="display:none">
+
+    <button id="shelf-btn" title="瀏覽與管理電子書、電子相簿與雲端硬碟連結">📚 我的書櫃</button>
+    <button id="enhance-btn" class="active-toggle" title="強化文字對比並降低銅版紙反光">✨ 抗反光</button>
+    <button id="flip-mode-btn" class="active-toggle" title="切換 3D 立體翻頁特效或滑順切換">📕 3D翻書</button>
+    <button id="kenburns-btn" title="自動平移動畫特寫左右跨頁">🎬 運鏡</button>
+    <button id="fullscreen-btn" title="隱藏工具列滿版投影">⛶ 滿版</button>
+    <button id="export-btn" class="success edit-only" title="匯出離線 HTML、傳至雲端硬碟並登錄雲端連結至書櫃">💾 匯出/存雲端</button>
+  </div>
+</div>
+
+<button id="restore-ui-btn" title="顯示工具列">⚙️ 工具列</button>
+
+<div id="stage">
+  <div id="book-wrapper">
+    <div id="book-card">
+      <div id="spine-shadow"></div>
+      <div id="page-viewport">
+        <img id="current-image" alt="書頁畫面">
       </div>
-      <div class="header-center">
-        <div class="cailun-ai-stamp" role="img" aria-label="蔡倫AI 印章">
-          <span>蔡</span>
-          <span class="latin-glyph">A</span>
-          <span>倫</span>
-          <span class="latin-glyph">I</span>
+      <div id="flip-overlay"></div>
+
+      <div id="empty-guide" class="visible">
+        <div class="guide-card">
+          <div style="font-size:40px;">📸 ➔ 📖 / 🖼️</div>
+          <h2 id="guide-book-heading">3D 互動電子書與電子相簿工作站</h2>
+          <p>
+            可拍攝書頁製成<strong>「📖 互動電子書」</strong>，或上傳活動照片製成<strong>「🖼️ 3D 翻頁電子相簿」</strong>；完成後存入各自 Google 雲端硬碟並貼上分享連結至<strong>「📚 我的書櫃」</strong>，就能隨時點開瀏覽與分享！
+          </p>
+          <div class="toolbar-group edit-only" style="justify-content:center;margin-top:4px;">
+            <label class="btn-label primary" for="file-input" style="padding:9px 16px;font-size:14px;">
+              📷 立即拍照 / 匯入照片
+            </label>
+            <button id="guide-edit-title-btn" style="padding:9px 14px;font-size:13.5px;">
+              ✏️ 設定名稱與類型
+            </button>
+            <button id="guide-open-shelf-btn" style="padding:9px 14px;font-size:13.5px;">
+              📚 開啟書櫃
+            </button>
+          </div>
         </div>
       </div>
-      <div class="header-right">
-        <button class="btn btn-cinnabar btn-sm" id="open-studio-btn">🔏 工坊管理</button>
-      </div>
     </div>
-  </header>
+  </div>
+</div>
 
-  <section class="hero">
-    <div class="hero-scroll">
-      <div class="scroll-roller"></div>
+<button id="prev-btn" class="nav-arrow" title="上一頁 (←)">❮</button>
+<button id="next-btn" class="nav-arrow" title="下一頁 (→ / 空白鍵)">❯</button>
 
-      <svg class="corner-ornament tl" viewBox="0 0 40 40" fill="none" stroke="#8e1e19" stroke-width="2">
-        <path d="M2 38V2h36M8 32V8h24M14 26V14h12"></path>
-      </svg>
-      <svg class="corner-ornament tr" viewBox="0 0 40 40" fill="none" stroke="#8e1e19" stroke-width="2">
-        <path d="M2 38V2h36M8 32V8h24M14 26V14h12"></path>
-      </svg>
-      <svg class="corner-ornament bl" viewBox="0 0 40 40" fill="none" stroke="#8e1e19" stroke-width="2">
-        <path d="M2 38V2h36M8 32V8h24M14 26V14h12"></path>
-      </svg>
-      <svg class="corner-ornament br" viewBox="0 0 40 40" fill="none" stroke="#8e1e19" stroke-width="2">
-        <path d="M2 38V2h36M8 32V8h24M14 26V14h12"></path>
-      </svg>
+<div id="bottombar">
+  <div id="page-info">尚未匯入頁面</div>
+  <div id="progress-wrap">
+    <input type="range" id="page-slider" min="0" max="0" value="0">
+  </div>
+  <div class="toolbar-group">
+    <button id="reset-zoom-btn" style="display:none">🔍 還原全頁</button>
+    <button id="rotate-current-btn" class="edit-only" title="將目前這一頁順時針旋轉 90°">↻ 轉正</button>
+    <button id="drawer-btn">📑 頁次目錄</button>
+  </div>
+</div>
 
-      <div class="banner-illustration" aria-hidden="true">
-        <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#e7dcc6"></stop>
-              <stop offset="50%" stop-color="#f6efe2"></stop>
-              <stop offset="100%" stop-color="#e5eef0"></stop>
-            </linearGradient>
-            <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#4a6b53" stop-opacity="0.22"></stop>
-              <stop offset="50%" stop-color="#2c6e7a" stop-opacity="0.30"></stop>
-              <stop offset="100%" stop-color="#1a4e5c" stop-opacity="0.24"></stop>
-            </linearGradient>
-            <pattern id="bambooScreen" width="8" height="8" patternUnits="userSpaceOnUse">
-              <path d="M0 4h8M4 0v8" stroke="#9e7646" stroke-width="0.7" stroke-opacity="0.45"></path>
-            </pattern>
-          </defs>
-
-          <rect width="1200" height="220" fill="url(#skyGrad)"></rect>
-          <path d="M0 140 Q180 75 360 125 T720 110 T1200 130 L1200 220 L0 220 Z" fill="#dfd2bc" opacity="0.5"></path>
-          <path d="M120 155 Q340 95 560 140 T1020 120 L1200 145 L1200 220 L0 220 Z" fill="#d3c2a6" opacity="0.45"></path>
-
-          <circle cx="980" cy="54" r="28" fill="#b82924" opacity="0.14"></circle>
-          <path d="M240 48 q18-12 36 0 t36 0" fill="none" stroke="#8c765a" stroke-width="1.5" opacity="0.4"></path>
-          <path d="M840 42 q22-14 44 0 t44 0" fill="none" stroke="#8c765a" stroke-width="1.5" opacity="0.35"></path>
-
-          <g stroke="#4a6b53" stroke-linecap="round" opacity="0.78">
-            <line x1="65" y1="210" x2="72" y2="15" stroke-width="4.5"></line>
-            <line x1="64" y1="160" x2="73" y2="160" stroke-width="2"></line>
-            <line x1="66" y1="108" x2="74" y2="108" stroke-width="2"></line>
-            <line x1="68" y1="56" x2="75" y2="56" stroke-width="2"></line>
-            <line x1="102" y1="210" x2="96" y2="25" stroke-width="3.5"></line>
-            <line x1="94" y1="142" x2="102" y2="142" stroke-width="2"></line>
-            <line x1="95" y1="84" x2="101" y2="84" stroke-width="2"></line>
-            <path d="M72 56 Q95 44 114 52 Q94 60 72 56 Z" fill="#4a6b53" stroke="none"></path>
-            <path d="M72 56 Q52 40 34 48 Q54 58 72 56 Z" fill="#4a6b53" stroke="none"></path>
-            <path d="M97 84 Q120 72 138 80 Q118 88 97 84 Z" fill="#4a6b53" stroke="none"></path>
-            <path d="M68 108 Q44 96 26 104 Q48 114 68 108 Z" fill="#4a6b53" stroke="none"></path>
-          </g>
-
-          <g transform="translate(215, 112)">
-            <path d="M12 36 Q12 72 52 72 Q92 72 92 36 Z" fill="#8b8378" stroke="#5e574f" stroke-width="2"></path>
-            <ellipse cx="52" cy="36" rx="40" ry="9" fill="#cfc5b4" stroke="#5e574f" stroke-width="1.8"></ellipse>
-            <path d="M56 36 L82 -16 L92 -11 L64 38 Z" fill="#8c5a32" stroke="#4a301e" stroke-width="1.5"></path>
-            <text x="52" y="92" text-anchor="middle" font-size="12" fill="#5c4b3b" font-weight="bold">搗漿製料</text>
-          </g>
-
-          <g transform="translate(415, 76)">
-            <rect x="0" y="58" width="170" height="44" rx="4" fill="#8c5a32" stroke="#4a301e" stroke-width="2"></rect>
-            <rect x="8" y="64" width="154" height="14" fill="#d9eef2"></rect>
-            <g transform="rotate(-11, 85, 45)">
-              <rect x="14" y="10" width="142" height="68" rx="3" fill="#fcf9f2" stroke="#6e472b" stroke-width="3.5"></rect>
-              <rect x="20" y="16" width="130" height="56" fill="url(#bambooScreen)"></rect>
-              <rect x="28" y="22" width="114" height="44" fill="#ffffff" opacity="0.88" stroke="#d5c5ab" stroke-width="1"></rect>
-            </g>
-            <text x="85" y="122" text-anchor="middle" font-size="12" fill="#5c4b3b" font-weight="bold">竹簾抄紙</text>
-          </g>
-
-          <g transform="translate(665, 58)">
-            <line x1="10" y1="18" x2="10" y2="122" stroke="#6e472b" stroke-width="4" stroke-linecap="round"></line>
-            <line x1="150" y1="18" x2="150" y2="122" stroke="#6e472b" stroke-width="4" stroke-linecap="round"></line>
-            <line x1="0" y1="26" x2="160" y2="26" stroke="#8c5a32" stroke-width="4" stroke-linecap="round"></line>
-            <rect x="24" y="26" width="48" height="74" fill="#fffdf8" stroke="#cbbba0" stroke-width="1.5"></rect>
-            <line x1="32" y1="40" x2="64" y2="40" stroke="#b82924" stroke-width="1.5" opacity="0.5"></line>
-            <line x1="32" y1="52" x2="64" y2="52" stroke="#75706c" stroke-width="1.2" opacity="0.45"></line>
-            <line x1="32" y1="64" x2="58" y2="64" stroke="#75706c" stroke-width="1.2" opacity="0.45"></line>
-
-            <rect x="88" y="26" width="48" height="74" fill="#fffdf8" stroke="#cbbba0" stroke-width="1.5"></rect>
-            <line x1="96" y1="40" x2="128" y2="40" stroke="#4a6b53" stroke-width="1.5" opacity="0.55"></line>
-            <line x1="96" y1="52" x2="128" y2="52" stroke="#75706c" stroke-width="1.2" opacity="0.45"></line>
-            <line x1="96" y1="64" x2="122" y2="64" stroke="#75706c" stroke-width="1.2" opacity="0.45"></line>
-            <text x="80" y="138" text-anchor="middle" font-size="12" fill="#5c4b3b" font-weight="bold">焙乾成卷</text>
-          </g>
-
-          <g transform="translate(910, 52)">
-            <rect x="18" y="22" width="185" height="96" rx="4" fill="#fffdf9" stroke="#b38942" stroke-width="2"></rect>
-            <rect x="10" y="16" width="10" height="108" rx="3" fill="#5c3d28"></rect>
-            <rect x="201" y="16" width="10" height="108" rx="3" fill="#5c3d28"></rect>
-            <g stroke="#4a6b53" stroke-width="2" stroke-linecap="round" opacity="0.82">
-              <line x1="36" y1="42" x2="88" y2="42"></line>
-              <line x1="36" y1="58" x2="124" y2="58" stroke="#b82924"></line>
-              <line x1="36" y1="74" x2="108" y2="74"></line>
-              <line x1="36" y1="90" x2="76" y2="90"></line>
-            </g>
-            <g fill="#4a6b53" stroke="#4a6b53" stroke-width="1.3">
-              <circle cx="152" cy="46" r="4"></circle>
-              <circle cx="180" cy="64" r="4.5" fill="#b82924" stroke="#b82924"></circle>
-              <circle cx="148" cy="88" r="4"></circle>
-              <line x1="152" y1="46" x2="180" y2="64"></line>
-              <line x1="180" y1="64" x2="148" y2="88"></line>
-              <line x1="152" y1="46" x2="148" y2="88" stroke-dasharray="2 2"></line>
-            </g>
-            <text x="110" y="142" text-anchor="middle" font-size="12" fill="#344f3c" font-weight="bold">AI 數位成書</text>
-          </g>
-
-          <path d="M0 192 Q60 182 120 192 T240 192 T360 192 T480 192 T600 192 T720 192 T840 192 T960 192 T1080 192 T1200 192 L1200 220 L0 220 Z" fill="url(#waterGrad)"></path>
-          <path d="M0 204 Q75 195 150 204 T300 204 T450 204 T600 204 T750 204 T900 204 T1050 204 T1200 204" fill="none" stroke="#4a6b53" stroke-width="1.3" opacity="0.38"></path>
-        </svg>
-      </div>
-
-      <div class="hero-body" role="banner">
-        <div class="couplet-line">承古法造紙之魂</div>
-        <div class="couplet-line">鑄現代<span class="en-ai">AI</span>之器</div>
-      </div>
-
-      <div class="scroll-roller bottom"></div>
+<div id="drawer">
+  <div class="drawer-header">
+    <strong id="drawer-heading" style="font-size:13.5px;color:#7dd3fc;">📑 頁面管理（可調順序、旋轉 90°、修改頁碼標題）</strong>
+    <div class="toolbar-group">
+      <label class="btn-label primary edit-only" for="drawer-file-input" style="padding:4px 10px;font-size:12px;">
+        ＋ 繼續新增照片
+      </label>
+      <input type="file" id="drawer-file-input" class="edit-only" accept="image/*" multiple style="display:none">
+      <button id="recompress-all-btn" class="warn edit-only" style="padding:4px 10px;font-size:12px;" title="將目前已匯入的舊大圖一鍵套用智慧瘦身">🪄 壓縮現有全部頁面</button>
+      <button id="clear-pages-btn" class="danger edit-only" style="padding:4px 10px;font-size:12px;">🗑️ 清空本書</button>
+      <button id="close-drawer-btn" style="padding:4px 10px;font-size:12px;">關閉</button>
     </div>
-  </section>
+  </div>
+  <div class="thumb-grid" id="thumb-grid"></div>
+</div>
 
-  <section class="controls-section">
-    <div class="search-row">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" placeholder="搜尋程式名稱、教學功能簡介">
-      </div>
-      <div class="stats-pill" id="stats-pill">共收錄 7 件數位紙卷</div>
+<!-- 匯出與雲端硬碟分享彈窗 -->
+<div class="modal-backdrop" id="export-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <strong style="font-size:16px;color:#38bdf8;">💾 匯出離線檔與存至雲端硬碟</strong>
+      <button id="close-export-modal">✕</button>
     </div>
-    <div class="category-tabs" id="category-tabs"></div>
-  </section>
+    <div style="font-size:13px;color:#94a3b8;">
+      目前作品：<strong style="color:#f8fafc;" id="export-summary-text">未命名（0 頁）</strong>
+    </div>
 
-  <main class="main-grid-wrap">
-    <div class="apps-grid" id="apps-grid"></div>
-  </main>
-
-  <footer>
-    蔡倫AI © 2026 63cepaper-dev｜承古法造紙之魂 ・ 鑄現代 AI 之器
-  </footer>
-
-  <div class="modal-backdrop" id="auth-modal">
-    <div class="modal-panel narrow-panel">
-      <div class="modal-head">
-        <h3>🔏 工坊印信驗證</h3>
-        <button class="btn btn-sm" id="close-auth-btn">✕</button>
-      </div>
-      <div class="passcode-seal-icon" aria-hidden="true">印</div>
-      <p class="sans" style="font-size:14px;color:var(--ink-sub);line-height:1.6;">
-        此區為造紙工坊掌印管理介面，請輸入<strong>通關密語</strong>以解鎖新增、編修與匯出功能：
+    <div class="export-option-card">
+      <strong>
+        <span>📖 純閱讀分享版（適合學生、家長與親友瀏覽）</span>
+        <span class="badge">推薦分享</span>
+      </strong>
+      <p>
+        隱藏編輯與製書工具，保留 3D 翻頁、點擊放大、抗反光、自動運鏡與滿版投影功能。
       </p>
-      <form id="auth-form" style="width:100%;display:flex;flex-direction:column;gap:10px;">
-        <div class="passcode-input-wrap">
-          <input type="text" id="passcode-input" class="passcode-input" inputmode="text" autocomplete="off" placeholder="請切換注音輸入工坊掌印密語">
-          <button type="button" id="toggle-mask-btn" class="toggle-mask-btn" title="隱藏/顯示密語" aria-label="隱藏或顯示密語">👁️</button>
-        </div>
-        <div class="passcode-error" id="passcode-error"></div>
-        <button type="submit" class="btn btn-cinnabar" style="width:100%;padding:10px;">🔓 驗證印信並進入工坊</button>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="qr-modal">
-    <div class="modal-panel narrow-panel">
-      <div class="modal-head">
-        <h3 id="qr-modal-title">📱 掃碼投影開啟</h3>
-        <button class="btn btn-sm" id="close-qr-btn">✕</button>
+      <div class="export-card-btns">
+        <button class="primary" id="do-export-reader-btn">⬇️ 下載純閱讀 HTML</button>
+        <button class="success" id="do-share-reader-btn">☁️ 手機直傳雲端硬碟</button>
       </div>
-      <p class="sans" style="font-size:13.5px;color:var(--ink-sub);">
-        請學生或同事使用手機相機掃描下方條碼，即可直接開啟程式網頁
+    </div>
+
+    <div class="export-option-card">
+      <strong>
+        <span>🛠️ 完整工作站版（適合自己備份或分享給同事重製）</span>
+        <span class="badge">可再編輯</span>
+      </strong>
+      <p>
+        保留完整工作站與書櫃功能，打開檔案的人可繼續補拍加頁、編輯順序或另建新書。
       </p>
-      <div class="qr-frame" id="qr-container"></div>
-      <div class="qr-url-box" id="qr-url-text"></div>
-      <div style="display:flex;gap:8px;width:100%;">
-        <button class="btn btn-primary" style="flex:1;" id="qr-copy-btn">🔗 複製網址</button>
-        <a class="btn" style="flex:1;" id="qr-open-link" target="_blank" rel="noopener noreferrer">🚀 新分頁開啟</a>
+      <div class="export-card-btns">
+        <button id="do-export-studio-btn">⬇️ 下載完整工作站 HTML</button>
+        <button id="do-share-studio-btn">☁️ 手機直傳雲端硬碟</button>
+      </div>
+    </div>
+
+    <div class="cloud-link-box">
+      <h4>☁️ 上傳雲端硬碟後，將分享連結登錄到「我的書櫃」</h4>
+      <p>
+        將匯出的 HTML 檔存進您的 Google 雲端硬碟並開啟「知道連結的任何人皆可檢視」，把複製的雲端連結貼在下方儲存，之後打開書櫃就能一鍵開啟或複製分享給大家。點擊連結看到空白頁時，點擊右上角 ⋮ 或「開啟方式」並選擇 Chrome，即可看到完整的電子書畫面與頁數。
+      </p>
+      <div class="cloud-input-row">
+        <input type="url" id="export-cloud-url-input" placeholder="貼上 https://drive.google.com/... 分享連結">
+        <button class="success" id="save-export-cloud-url-btn">✅ 儲存連結至書櫃</button>
       </div>
     </div>
   </div>
+</div>
 
-  <div class="modal-backdrop" id="studio-modal">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <h3>🔏 蔡倫AI 工坊管理</h3>
-        <button class="btn btn-sm" id="close-studio-btn">✕</button>
-      </div>
-
-      <div class="sync-notice">
-        <p>
-          <strong>📢 全網同步說明：</strong>您在瀏覽器中新增、編輯或移除的卷軸，會先儲存在您本機 <code>localStorage</code> 供即時預覽；若要讓<strong>所有人點開網址都同步看到最新內容</strong>，請務必點擊下方按鈕下載新版 <code>index.html</code>，並上傳覆蓋至您的 GitHub Pages 儲存庫。
-        </p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-cinnabar btn-sm" id="export-html-btn">💾 匯出更新版 index.html（上傳 GitHub 才會全網同步）</button>
-          <button class="btn btn-sm" id="reset-default-btn" title="還原為預設內建清單">↺ 還原預設</button>
-        </div>
-      </div>
-
-      <form class="editor-form" id="app-form">
-        <input type="hidden" id="edit-index" value="-1">
-        <div class="form-group">
-          <label for="f-title">程式作品名稱 *</label>
-          <input type="text" id="f-title" required placeholder="例如：3D 互動電子書拍照製作工作站">
-        </div>
-        <div class="form-group">
-          <label for="f-category">所屬分類 *</label>
-          <select id="f-category">
-            <option value="互動電子書與閱讀">📖 互動電子書與閱讀</option>
-            <option value="影音動畫與音樂">🎬 影音動畫與音樂</option>
-            <option value="課堂遊戲與班級經營">🎮 課堂遊戲與班級經營</option>
-            <option value="教學工具與效率助手">🛠️ 教學工具與效率助手</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="f-url">程式網址 (GitHub Pages URL) *</label>
-          <input type="url" id="f-url" required placeholder="https://...">
-        </div>
-        <div class="form-group">
-          <label for="f-tags">特色標籤（以逗號分隔）</label>
-          <input type="text" id="f-tags" placeholder="單檔 HTML, 離線可用, 手機適配">
-        </div>
-        <div class="form-group full">
-          <label for="f-desc">作品簡介與教學特色 *</label>
-          <textarea id="f-desc" rows="2" required placeholder="簡要說明這個程式能解決什麼教學或生活需求..."></textarea>
-        </div>
-        <div class="form-group full" style="flex-direction:row;justify-content:flex-end;gap:8px;">
-          <button type="button" class="btn btn-sm" id="cancel-edit-btn" style="display:none;">取消編輯</button>
-          <button type="submit" class="btn btn-primary btn-sm" id="save-app-btn">＋ 新增至造紙工坊</button>
-        </div>
-      </form>
-
-      <div>
-        <div class="sans" style="font-size:13.5px;font-weight:700;margin-bottom:8px;color:var(--ink-main);">
-          📜 目前已收錄數位紙卷清單（可調整順序、編輯或移除）
-        </div>
-        <div class="manage-list" id="manage-list"></div>
-      </div>
+<!-- 作品名稱、分類（電子書／電子相簿）與畫質設定彈窗 -->
+<div class="modal-backdrop" id="book-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <strong style="font-size:16px;color:#38bdf8;">✏️ 作品資訊與智慧瘦身設定</strong>
+      <button id="close-book-modal">✕</button>
+    </div>
+    <div class="field-group">
+      <label for="input-book-kind">作品分類（書櫃將依此自動分為兩大類）</label>
+      <select id="select-book-kind">
+        <option value="ebook">📖 電子書（課本、繪本、閱讀共讀）</option>
+        <option value="album">🖼️ 電子相簿（班級活動、校慶、旅遊照片集）</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="input-book-title">作品名稱（匯出檔案會自動以此命名）</label>
+      <input type="text" id="input-book-title" placeholder="例如：萬能的機器人、三年六班校慶運動會相簿">
+    </div>
+    <div class="field-group">
+      <label for="input-book-subtitle">副標題 / 班級或活動日期備註（選填）</label>
+      <input type="text" id="input-book-subtitle" placeholder="例如：115學年度三年六班 / 2026.11">
+    </div>
+    <div class="field-group">
+      <label for="input-book-cloud-url">Google 雲端硬碟分享連結（選填・可隨時貼上或修改）</label>
+      <input type="url" id="input-book-cloud-url" placeholder="https://drive.google.com/...">
+    </div>
+    <div class="field-group">
+      <label for="select-quality-preset">上傳自動畫質與瘦身平衡模式</label>
+      <select id="select-quality-preset">
+        <option value="hd">✨ 高畫質投影推薦（長邊 2000px・WebP 86%・約 400KB/頁，文字與人像皆清晰）</option>
+        <option value="lite">🚀 輕量分享模式（長邊 1440px・WebP 80%・約 220KB/頁，多頁傳檔超快）</option>
+        <option value="raw">📷 原始未壓縮（保留相機原檔・體積較大）</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="select-layout-mode">翻頁版面視覺模式</label>
+      <select id="select-layout-mode">
+        <option value="spread">雙頁跨頁書本模式（中央顯示立體書脊陰影）</option>
+        <option value="single">單頁直式繪本 / 單張相片模式（無中央書脊線）</option>
+      </select>
+    </div>
+    <div class="toolbar-group" style="justify-content:space-between;">
+      <button id="sound-toggle-btn" class="active-toggle">🔊 翻頁紙張音效：開啟</button>
+      <button id="save-book-settings-btn" class="primary">💾 儲存設定</button>
     </div>
   </div>
+</div>
 
-  <div id="toast"></div>
+<!-- 單頁頁碼與標題編輯彈窗 -->
+<div class="modal-backdrop" id="page-edit-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <strong style="font-size:16px;color:#38bdf8;">🏷️ 編輯單頁頁碼與主題說明</strong>
+      <button id="close-page-edit-modal">✕</button>
+    </div>
+    <div class="field-group">
+      <label for="input-page-label">頁碼 / 相片編號標籤</label>
+      <input type="text" id="input-page-label" placeholder="例如：封面、P.4 - P.5、第 1 張">
+    </div>
+    <div class="field-group">
+      <label for="input-page-title">本頁標題 / 活動說明</label>
+      <input type="text" id="input-page-title" placeholder="例如：大隊接力起跑瞬間">
+    </div>
+    <div class="toolbar-group" style="justify-content:flex-end;">
+      <button id="save-page-edit-btn" class="primary">✅ 套用修改</button>
+    </div>
+  </div>
+</div>
+
+<!-- 我的書櫃（做法 2：內建公開書單 + 一鍵匯出含最新公開書櫃的 index.html） -->
+<div class="modal-backdrop" id="shelf-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <strong style="font-size:16px;color:#38bdf8;">📚 我的書櫃（電子書 & 電子相簿）</strong>
+      <button id="close-shelf-modal">✕</button>
+    </div>
+
+    <div class="toolbar-group edit-only">
+      <button id="new-ebook-btn" class="primary">＋ 新增電子書</button>
+      <button id="new-album-btn" class="success">＋ 新增電子相簿</button>
+      <button id="add-cloud-entry-btn" title="新增一筆已上傳雲端硬碟的書/相簿連結">☁️ 登錄雲端連結</button>
+    </div>
+
+    <!-- 做法 2 核心功能：一鍵匯出內建完整書櫃清單的 index.html，發布後所有人打開直接看到全部書單 -->
+    <div class="publish-shelf-box edit-only">
+      <p>
+        <strong>📢 公開書櫃發布（免讓別人手動匯入 .json）：</strong>整理好書櫃裡的「電子書」、「電子相簿」與雲端連結後，點下方按鈕下載新版 <code>index.html</code> 並覆蓋您的公開網頁，所有人點開網址就能直接看到完整書櫃。建議重新整理或關閉舊分頁重開，就能看到最新書單。
+      </p>
+      <div class="toolbar-group">
+        <button id="export-public-portal-btn" class="primary">🌐 匯出含最新書櫃的 index.html（全網同步）</button>
+        <button id="export-json-btn" title="匯出純書單備份檔 (.json)">📤 匯出(.json)</button>
+        <label class="btn-label" for="import-json-input" title="匯入書單備份 (.json)">
+          📥 匯入(.json)
+        </label>
+        <input type="file" id="import-json-input" accept=".json,application/json" style="display:none">
+      </div>
+    </div>
+
+    <div style="background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.35);border-radius:8px;padding:8px 11px;font-size:12px;color:#a7f3d0;line-height:1.55;">
+      💡 點擊連結看到空白頁時，點擊右上角 ⋮ 或「開啟方式」並選擇 Chrome，即可看到完整的電子書畫面與頁數。
+    </div>
+
+    <div class="shelf-tabs" id="shelf-tabs">
+      <button class="shelf-tab-btn active" data-kind="all">📚 全部館藏</button>
+      <button class="shelf-tab-btn" data-kind="ebook">📖 電子書</button>
+      <button class="shelf-tab-btn" data-kind="album">🖼️ 電子相簿</button>
+    </div>
+
+    <div class="shelf-list" id="shelf-list"></div>
+  </div>
+</div>
+
+<!-- 直接登錄外部雲端硬碟作品彈窗 -->
+<div class="modal-backdrop" id="cloud-entry-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <strong style="font-size:16px;color:#34d399;">☁️ 登錄雲端硬碟電子書 / 電子相簿連結</strong>
+      <button id="close-cloud-entry-modal">✕</button>
+    </div>
+    <div class="field-group">
+      <label for="ce-kind">作品分類 *</label>
+      <select id="ce-kind">
+        <option value="ebook">📖 電子書</option>
+        <option value="album">🖼️ 電子相簿</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="ce-title">作品名稱 *</label>
+      <input type="text" id="ce-title" placeholder="例如：萬能機器人電子書、三年六班校慶相簿">
+    </div>
+    <div class="field-group">
+      <label for="ce-url">Google 雲端硬碟分享連結 *</label>
+      <input type="url" id="ce-url" placeholder="https://drive.google.com/file/d/.../view?usp=sharing">
+    </div>
+    <div class="field-group">
+      <label for="ce-subtitle">備註說明（選填）</label>
+      <input type="text" id="ce-subtitle" placeholder="例如：共 17 頁・純閱讀分享版">
+    </div>
+    <div class="toolbar-group" style="justify-content:flex-end;">
+      <button id="save-cloud-entry-btn" class="success">✅ 加入書櫃</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="drop-zone-mask">
+  <div>📂 放開滑鼠即可分批加入書頁或相簿照片</div>
+  <div style="font-size:14px;font-weight:500;">自動套用保畫質智慧瘦身，支援單張或多張累積匯入</div>
+</div>
 
 <script>
-const APPS_DATA = [
-  {
-    "title": "翰林3上7-12國字注音找新家",
-    "category": "課堂遊戲與班級經營",
-    "url": "https://63cepaper-dev.github.io/-/?room=TW_G3_CRAB&openExternalBrowser=1",
-    "tags": [
-      "AI 協作"
-    ],
-    "desc": "以寄居蟹找新家的概念，來設計國字部件與注音聲母、韻母和幾聲也可以來找新家的複習遊戲。"
-  },
-  {
-    "title": "三角形、四邊形俄羅斯方塊遊戲",
-    "category": "課堂遊戲與班級經營",
-    "url": "https://63cepaper-dev.github.io/Tetris/",
-    "tags": [
-      "AI 協作"
-    ],
-    "desc": "透過遊戲方式讓孩子認識正方形、長方形、三角形和面積等概念。"
-  },
-  {
-    "title": "雙語功課表製作小幫手",
-    "category": "教學工具與效率助手",
-    "url": "https://63cepaper-dev.github.io/ymps-class-schedule/",
-    "tags": [
-      "AI 協作"
-    ],
-    "desc": "可用拖拉的方式快速完成雙語功課表，可生成pdf檔案和圖片檔。"
-  },
-  {
-    "title": "班級大屏獎勵按時交功課互動程式",
-    "category": "課堂遊戲與班級經營",
-    "url": "https://63cepaper-dev.github.io/hermit-crab/",
-    "tags": [
-      "AI 協作"
-    ],
-    "desc": "可以配合班級人數增減寄居蟹，每天有按時繳交功課就可餵食一次，累積一定次數就可以升級寄居蟹的外殼。"
-  },
-  {
-    "title": "MV合成工作室",
-    "category": "影音動畫與音樂",
-    "url": "https://63cepaper-dev.github.io/ymps-mv/",
-    "tags": [
-      "AI 協作"
-    ],
-    "desc": "可以上傳音樂和srt檔歌詞，就可以自動生成字幕，也可以生成srt檔歌詞。可以上傳照片和影片，就可以生成1080PMV影片。"
-  },
-  {
-    "title": "評量結果分析表",
-    "category": "教學工具與效率助手",
-    "url": "https://63cepaper-dev.github.io/ymps-grade-analyzer/",
-    "tags": [
-      "AI 協作"
-    ],
-    "desc": "各班老師個別輸入評量成績組距人數，即可自動加總統計全學年的人數，並自動生成反思修正。"
-  },
-  {
-    "title": "3D 互動電子書拍照製作工作站",
-    "category": "互動電子書與閱讀",
-    "url": "https://63cepaper-dev.github.io/E-book/",
-    "tags": [
-      "單檔 HTML",
-      "離線可用",
-      "手機適配",
-      "AI 協作"
-    ],
-    "desc": "手機拍照或匯入書頁照片即成 3D 翻頁電子書，內建保畫質智慧瘦身、抗反光增強、點擊局部放大，支援匯出純閱讀版或完整工作站單一離線 HTML。"
-  }
-];
+// 做法 2：內建公開書櫃清單（點擊「🌐 匯出含最新書櫃的 index.html」會自動把所有書目與雲端連結寫入此處）
+const PUBLIC_SHELF_DATA = /*__PUBLIC_SHELF__*/ [] /*__END_PUBLIC_SHELF__*/;
+const EMBEDDED_BOOK = /*__EMBEDDED_BOOK__*/ null /*__END_EMBEDDED_BOOK__*/;
+const EMBEDDED_READER_ONLY = /*__READER_ONLY__*/ false /*__END_READER_ONLY__*/;
 
-const CATEGORIES = [
-  { id: "ALL", label: "全部卷軸", icon: "📜" },
-  { id: "互動電子書與閱讀", label: "互動電子書與閱讀", icon: "📖" },
-  { id: "影音動畫與音樂", label: "影音動畫與音樂", icon: "🎬" },
-  { id: "課堂遊戲與班級經營", label: "課堂遊戲與班級經營", icon: "🎮" },
-  { id: "教學工具與效率助手", label: "教學工具與效率助手", icon: "🛠️" }
-];
+// 固定書櫃儲存鍵：每次更新自動向上合併舊書櫃與雲端連結，不因改版清空
+const STORAGE_KEY_BOOKS = "universal_3d_ebook_library_stable";
+const STORAGE_KEY_ACTIVE_ID = "universal_3d_ebook_active_id_stable";
 
-const STORAGE_KEY = "cailun_ai_apps_v9";
-const AUTH_SESSION_KEY = "cailun_studio_unlocked_v9";
-const STUDIO_PASSCODE = "蔡倫";
+const QUALITY_PRESETS = {
+  hd: { maxSide: 2000, quality: 0.86, label: "高畫質投影" },
+  lite: { maxSide: 1440, quality: 0.80, label: "輕量分享" },
+  raw: { maxSide: 0, quality: 1.0, label: "原始未壓縮" }
+};
 
-let apps = [];
-let activeCategory = "ALL";
-let searchQuery = "";
-let currentQrUrl = "";
+function generateId() {
+  return "book_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+}
 
+function createEmptyBook(title = "我的 3D 互動電子書", subtitle = "", kind = "ebook") {
+  return {
+    id: generateId(),
+    kind: kind === "album" ? "album" : "ebook",
+    title,
+    subtitle,
+    cloudUrl: "",
+    layout: kind === "album" ? "single" : "spread",
+    qualityPreset: "hd",
+    updatedAt: Date.now(),
+    pages: []
+  };
+}
+
+let library = [];
+let currentBook = null;
+let currentIndex = 0;
+let editingPageIndex = -1;
+let shelfFilterKind = "all";
+let isReaderOnly = Boolean(EMBEDDED_READER_ONLY);
+
+let isFlipping = false;
+let flip3DEnabled = true;
+let soundEnabled = true;
+let enhanceEnabled = true;
+let kenBurnsTimer = null;
+
+let zoomScale = 1;
+let panX = 0;
+let panY = 0;
+let isDragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let hasMovedDuringDrag = false;
+
+const currentImg = document.getElementById("current-image");
+const pageViewport = document.getElementById("page-viewport");
+const bookCard = document.getElementById("book-card");
+const emptyGuide = document.getElementById("empty-guide");
+const flipOverlay = document.getElementById("flip-overlay");
+const pageInfo = document.getElementById("page-info");
+const pageSlider = document.getElementById("page-slider");
+const displayBookTitle = document.getElementById("display-book-title");
+const displayBookIcon = document.getElementById("display-book-icon");
+const bookKindBadge = document.getElementById("book-kind-badge");
+const guideBookHeading = document.getElementById("guide-book-heading");
+const pageCountBadge = document.getElementById("page-count-badge");
+const resetZoomBtn = document.getElementById("reset-zoom-btn");
 const toastEl = document.getElementById("toast");
+
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add("show");
-  clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toastEl.classList.remove("show"), 3400);
 }
 
-function loadApps() {
+function estimateBookSizeMB(book) {
+  if (!book || !book.pages || book.pages.length === 0) return "0.0";
+  let bytes = 0;
+  for (const p of book.pages) {
+    if (p.src) bytes += p.src.length;
+  }
+  return (bytes / (1024 * 1024)).toFixed(1);
+}
+
+function normalizeBookItem(b) {
+  if (!b.id) b.id = generateId();
+  if (!b.kind) b.kind = "ebook";
+  if (typeof b.cloudUrl !== "string") b.cloudUrl = "";
+  if (!b.qualityPreset) b.qualityPreset = "hd";
+  if (!b.layout) b.layout = b.kind === "album" ? "single" : "spread";
+  if (!Array.isArray(b.pages)) b.pages = [];
+  if (!b.updatedAt) b.updatedAt = Date.now();
+  return b;
+}
+
+function mergeBooksIntoLibrary(incomingList) {
+  if (!Array.isArray(incomingList)) return;
+  const map = new Map();
+  library.forEach(b => map.set(b.id, normalizeBookItem(b)));
+
+  incomingList.forEach(raw => {
+    if (!raw || !raw.title) return;
+    const item = normalizeBookItem(raw);
+    const existing = map.get(item.id);
+    if (!existing) {
+      map.set(item.id, item);
+    } else {
+      if ((!item.pages || item.pages.length === 0) && existing.pages && existing.pages.length > 0) {
+        item.pages = existing.pages;
+      }
+      if (!item.cloudUrl && existing.cloudUrl) {
+        item.cloudUrl = existing.cloudUrl;
+      }
+      if (!item.subtitle && existing.subtitle) {
+        item.subtitle = existing.subtitle;
+      }
+      map.set(item.id, item);
+    }
+  });
+
+  library = Array.from(map.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+}
+
+function applyReaderModeState() {
+  document.body.classList.toggle("reader-only", isReaderOnly);
+  const drawerHeading = document.getElementById("drawer-heading");
+  if (drawerHeading) {
+    drawerHeading.textContent = isReaderOnly
+      ? "📑 頁次目錄（點擊縮圖即可快速跳轉頁面）"
+      : "📑 頁面管理（可調順序、旋轉 90°、修改頁碼標題）";
+  }
+}
+
+function initApp() {
+  applyReaderModeState();
+
+  // 1. 先載入內建公開書櫃清單（讓任何人點開網址就直接看到完整書單）
+  if (Array.isArray(PUBLIC_SHELF_DATA) && PUBLIC_SHELF_DATA.length > 0) {
+    mergeBooksIntoLibrary(PUBLIC_SHELF_DATA);
+  }
+
+  // 2. 再自動合併各版本本機快取中的書籍與雲端連結
+  const legacyKeys = [
+    "universal_3d_ebook_library_v6",
+    "universal_3d_ebook_library_v5",
+    "universal_3d_ebook_library_v4",
+    "universal_3d_ebook_library_v3"
+  ];
+
   try {
-    localStorage.removeItem("cailun_ai_papermaking_apps_v6");
-    localStorage.removeItem("cailun_ai_papermaking_apps_v7");
-    localStorage.removeItem("cailun_ai_apps_v8");
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        apps = parsed;
-        return;
+    const stableRaw = localStorage.getItem(STORAGE_KEY_BOOKS);
+    if (stableRaw) {
+      const parsed = JSON.parse(stableRaw);
+      if (Array.isArray(parsed)) mergeBooksIntoLibrary(parsed);
+    }
+    for (const k of legacyKeys) {
+      const oldRaw = localStorage.getItem(k);
+      if (oldRaw) {
+        const oldParsed = JSON.parse(oldRaw);
+        if (Array.isArray(oldParsed)) mergeBooksIntoLibrary(oldParsed);
       }
     }
   } catch (e) {}
-  apps = JSON.parse(JSON.stringify(APPS_DATA));
-}
 
-function saveApps() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
-  } catch (e) {}
-}
-
-function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function getCategoryIcon(catName) {
-  const found = CATEGORIES.find(c => c.id === catName);
-  return found ? found.icon : "📄";
-}
-
-function renderCategoryTabs() {
-  const container = document.getElementById("category-tabs");
-  container.innerHTML = "";
-
-  CATEGORIES.forEach(cat => {
-    const count = cat.id === "ALL"
-      ? apps.length
-      : apps.filter(a => a.category === cat.id).length;
-
-    const btn = document.createElement("button");
-    btn.className = "tab-btn" + (activeCategory === cat.id ? " active" : "");
-    btn.innerHTML = `
-      <span>${cat.icon} ${cat.label}</span>
-      <span class="tab-count">${count}</span>
-    `;
-    btn.addEventListener("click", () => {
-      activeCategory = cat.id;
-      renderCategoryTabs();
-      renderAppsGrid();
-    });
-    container.appendChild(btn);
-  });
-}
-
-function renderAppsGrid() {
-  const grid = document.getElementById("apps-grid");
-  const q = searchQuery.trim().toLowerCase();
-
-  const filtered = apps.filter(item => {
-    const matchCat = (activeCategory === "ALL") || (item.category === activeCategory);
-    if (!matchCat) return false;
-    if (!q) return true;
-    const haystack = [
-      item.title,
-      item.category,
-      item.desc,
-      ...(item.tags || [])
-    ].join(" ").toLowerCase();
-    return haystack.includes(q);
-  });
-
-  document.getElementById("stats-pill").textContent =
-    q || activeCategory !== "ALL"
-      ? `篩選顯示 ${filtered.length} / 共 ${apps.length} 件數位紙卷`
-      : `共收錄 ${apps.length} 件數位紙卷`;
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div class="empty-state">
-        <div style="font-size:32px;margin-bottom:8px;">🍃</div>
-        <div style="font-size:15px;font-weight:700;color:var(--ink-main);margin-bottom:4px;">找不到符合條件的數位紙卷</div>
-        <div style="font-size:13px;">請嘗試更換搜尋關鍵字，或點選「📜 全部卷軸」查看所有作品</div>
-      </div>
-    `;
+  if (EMBEDDED_BOOK && Array.isArray(EMBEDDED_BOOK.pages)) {
+    currentBook = normalizeBookItem(EMBEDDED_BOOK);
+    mergeBooksIntoLibrary([currentBook]);
     return;
   }
 
+  let activeId = "";
+  try {
+    activeId = localStorage.getItem(STORAGE_KEY_ACTIVE_ID) || "";
+  } catch (e) {}
+
+  if (library.length > 0) {
+    currentBook = library.find(b => b.id === activeId) || library[0];
+  } else {
+    currentBook = createEmptyBook("我的 3D 互動電子書", "", "ebook");
+    library = [currentBook];
+  }
+  saveLibraryToLocal(true);
+}
+
+function saveLibraryToLocal(silent = false) {
+  if (isReaderOnly) return;
+  currentBook.updatedAt = Date.now();
+  mergeBooksIntoLibrary([currentBook]);
+  try {
+    localStorage.setItem(STORAGE_KEY_BOOKS, JSON.stringify(library));
+    localStorage.setItem(STORAGE_KEY_ACTIVE_ID, currentBook.id);
+  } catch (e) {
+    if (!silent) {
+      showToast("⚠️ 本機暫存空間已滿，建議點「🪄 壓縮現有全部頁面」或「💾 匯出/存雲端」");
+    }
+  }
+}
+
+function playFlipSound() {
+  if (!soundEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!playFlipSound._ctx) playFlipSound._ctx = new AudioCtx();
+    const ctx = playFlipSound._ctx;
+    if (ctx.state === "suspended") ctx.resume();
+
+    const duration = 0.24;
+    const bufferSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      const env = Math.sin((i / bufferSize) * Math.PI);
+      data[i] = (Math.random() * 2 - 1) * env * 0.26;
+    }
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(950, ctx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(2200, ctx.currentTime + duration);
+    filter.Q.value = 1.2;
+
+    noise.connect(filter);
+    filter.connect(ctx.destination);
+    noise.start();
+  } catch (e) {}
+}
+
+function parseSmartPageInfo(filename, orderNumber, kind) {
+  const base = filename.replace(/\.[^.]+$/, "");
+  const pageMatch = base.match(/(?:p|page|第)\s*0*(\d{1,3})/i);
+  if (pageMatch) {
+    return {
+      label: `P.${pageMatch[1]}`,
+      title: base
+    };
+  }
+  return {
+    label: kind === "album" ? `相片 ${orderNumber}` : `第 ${orderNumber} 頁`,
+    title: base
+  };
+}
+
+function updateUI() {
+  const pages = currentBook.pages;
+  const mb = estimateBookSizeMB(currentBook);
+  const isAlbum = currentBook.kind === "album";
+
+  displayBookIcon.textContent = isAlbum ? "🖼️" : "📖";
+  displayBookTitle.textContent = currentBook.title || (isAlbum ? "未命名電子相簿" : "未命名互動電子書");
+  bookKindBadge.textContent = isAlbum ? "電子相簿" : "電子書";
+  bookKindBadge.classList.toggle("album-badge", isAlbum);
+  document.title = `${currentBook.title} - 3D ${isAlbum ? "電子相簿" : "互動電子書"}`;
+
+  if (isReaderOnly) {
+    pageCountBadge.textContent = `共 ${pages.length} ${isAlbum ? "張" : "頁"}`;
+  } else {
+    pageCountBadge.textContent = pages.length > 0 ? `${pages.length} ${isAlbum ? "張" : "頁"} · 約 ${mb} MB` : `0 ${isAlbum ? "張" : "頁"}`;
+  }
+
+  document.body.classList.toggle("single-layout", currentBook.layout === "single");
+
+  if (pages.length === 0) {
+    emptyGuide.classList.add("visible");
+    currentImg.removeAttribute("src");
+    if (currentBook.cloudUrl) {
+      pageInfo.textContent = `☁️ 已登錄雲端硬碟連結（可於「📚 我的書櫃」開啟或複製分享）`;
+    } else {
+      pageInfo.textContent = currentBook.subtitle ? `${currentBook.subtitle}（0 ${isAlbum ? "張" : "頁"}）` : "尚未匯入頁面";
+    }
+    pageSlider.max = 0;
+    pageSlider.value = 0;
+    renderThumbnails();
+    return;
+  }
+
+  emptyGuide.classList.remove("visible");
+  if (currentIndex >= pages.length) currentIndex = pages.length - 1;
+  if (currentIndex < 0) currentIndex = 0;
+
+  const item = pages[currentIndex];
+  currentImg.src = item.src;
+  pageInfo.textContent = `【${item.label}】${item.title}（${currentIndex + 1} / ${pages.length}）`;
+  pageSlider.max = Math.max(0, pages.length - 1);
+  pageSlider.value = currentIndex;
+
+  renderThumbnails();
+}
+
+function applyTransform(instant = false) {
+  if (instant) pageViewport.classList.add("no-transition");
+  else pageViewport.classList.remove("no-transition");
+
+  pageViewport.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+  if (zoomScale > 1.02) {
+    bookCard.classList.add("zoomed");
+    resetZoomBtn.style.display = "inline-flex";
+  } else {
+    bookCard.classList.remove("zoomed");
+    resetZoomBtn.style.display = "none";
+  }
+}
+
+function resetZoom(instant = false) {
+  zoomScale = 1;
+  panX = 0;
+  panY = 0;
+  applyTransform(instant);
+}
+
+function goToPage(targetIndex, allow3D = true) {
+  const pages = currentBook.pages;
+  if (isFlipping || pages.length === 0) return;
+  if (targetIndex < 0 || targetIndex >= pages.length || targetIndex === currentIndex) return;
+
+  stopKenBurns();
+  resetZoom(true);
+
+  if (!allow3D || !flip3DEnabled) {
+    currentIndex = targetIndex;
+    updateUI();
+    return;
+  }
+
+  isFlipping = true;
+  const forward = targetIndex > currentIndex;
+  const oldSrc = pages[currentIndex].src;
+  const newSrc = pages[targetIndex].src;
+
+  playFlipSound();
+
+  currentIndex = targetIndex;
+  updateUI();
+
+  flipOverlay.innerHTML = "";
+  flipOverlay.style.display = "block";
+
+  const leaf = document.createElement("div");
+  leaf.className = "flip-leaf " + (forward ? "right-half" : "left-half");
+
+  const front = document.createElement("div");
+  front.className = "flip-face flip-front";
+  front.innerHTML = `<img src="${oldSrc}"><div class="flip-shade"></div>`;
+
+  const back = document.createElement("div");
+  back.className = "flip-face flip-back";
+  back.innerHTML = `<img src="${newSrc}"><div class="flip-shade"></div>`;
+
+  leaf.appendChild(front);
+  leaf.appendChild(back);
+  flipOverlay.appendChild(leaf);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      leaf.style.transform = forward ? "rotateY(-180deg)" : "rotateY(180deg)";
+    });
+  });
+
+  setTimeout(() => {
+    flipOverlay.style.display = "none";
+    flipOverlay.innerHTML = "";
+    isFlipping = false;
+  }, 700);
+}
+
+let _supportsWebP = null;
+function checkWebPSupport() {
+  if (_supportsWebP !== null) return _supportsWebP;
+  try {
+    const c = document.createElement("canvas");
+    c.width = 2;
+    c.height = 2;
+    _supportsWebP = c.toDataURL("image/webp").startsWith("data:image/webp");
+  } catch (e) {
+    _supportsWebP = false;
+  }
+  return _supportsWebP;
+}
+
+function smartOptimizeDataUrl(rawDataUrl, presetKey) {
+  const preset = QUALITY_PRESETS[presetKey] || QUALITY_PRESETS.hd;
+  if (!preset.maxSide || preset.maxSide <= 0) {
+    return Promise.resolve(rawDataUrl);
+  }
+
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        if (!w || !h) {
+          resolve(rawDataUrl);
+          return;
+        }
+
+        const maxSide = preset.maxSide;
+        let targetW = w;
+        let targetH = h;
+        if (Math.max(w, h) > maxSide) {
+          if (w >= h) {
+            targetW = maxSide;
+            targetH = Math.round((h * maxSide) / w);
+          } else {
+            targetH = maxSide;
+            targetW = Math.round((w * maxSide) / h);
+          }
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, 0, 0, targetW, targetH);
+
+        const mime = checkWebPSupport() ? "image/webp" : "image/jpeg";
+        const optimized = canvas.toDataURL(mime, preset.quality);
+
+        canvas.width = 0;
+        canvas.height = 0;
+        img.src = "";
+
+        resolve(optimized.length < rawDataUrl.length ? optimized : rawDataUrl);
+      } catch (err) {
+        resolve(rawDataUrl);
+      }
+    };
+    img.onerror = () => resolve(rawDataUrl);
+    img.src = rawDataUrl;
+  });
+}
+
+function readFileDirectAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error || new Error("讀取失敗"));
+    reader.readAsDataURL(file);
+  });
+}
+
+function rotatePage90(index) {
+  if (isReaderOnly) return;
+  const pages = currentBook.pages;
+  if (!pages[index]) return;
+  const item = pages[index];
+  const preset = QUALITY_PRESETS[currentBook.qualityPreset] || QUALITY_PRESETS.hd;
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalHeight || img.height;
+    canvas.height = img.naturalWidth || img.width;
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(img, -img.width / 2, -img.height / 2);
+    const mime = checkWebPSupport() ? "image/webp" : "image/jpeg";
+    item.src = canvas.toDataURL(mime, preset.quality);
+    canvas.width = 0;
+    canvas.height = 0;
+    saveLibraryToLocal(true);
+    updateUI();
+    showToast(`↻ 已將「${item.label}」順時針旋轉 90°`);
+  };
+  img.src = item.src;
+}
+
+async function handleBatchFiles(fileList) {
+  if (isReaderOnly || !fileList || fileList.length === 0) return;
+  const files = Array.from(fileList);
+  files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+
+  const presetKey = currentBook.qualityPreset || "hd";
+  const startIndex = currentBook.pages.length;
+  let addedCount = 0;
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    if (files.length > 1) {
+      showToast(`✨ 智慧優化第 ${i + 1} / ${files.length} 張...`);
+    }
+    try {
+      const rawDataUrl = await readFileDirectAsDataURL(file);
+      const finalDataUrl = await smartOptimizeDataUrl(rawDataUrl, presetKey);
+      const info = parseSmartPageInfo(file.name, currentBook.pages.length + 1, currentBook.kind);
+      currentBook.pages.push({
+        id: "p_" + Date.now() + "_" + i,
+        name: file.name,
+        label: info.label,
+        title: info.title,
+        src: finalDataUrl
+      });
+      addedCount++;
+      if (addedCount === 1) {
+        currentIndex = startIndex;
+        resetZoom(true);
+        updateUI();
+      }
+    } catch (err) {
+      showToast(`⚠️ 檔案 ${file.name} 讀取失敗`);
+    }
+  }
+
+  if (addedCount > 0) {
+    saveLibraryToLocal(false);
+    updateUI();
+    const totalMB = estimateBookSizeMB(currentBook);
+    const unit = currentBook.kind === "album" ? "張" : "頁";
+    showToast(`✅ 新增 ${addedCount} 張，目前共 ${currentBook.pages.length} ${unit}（約 ${totalMB} MB）`);
+  }
+}
+
+document.getElementById("recompress-all-btn").addEventListener("click", async () => {
+  if (isReaderOnly) return;
+  const pages = currentBook.pages;
+  if (pages.length === 0) {
+    showToast("⚠️ 目前沒有可壓縮的頁面");
+    return;
+  }
+  const presetKey = currentBook.qualityPreset === "raw" ? "hd" : (currentBook.qualityPreset || "hd");
+  const beforeMB = estimateBookSizeMB(currentBook);
+  for (let i = 0; i < pages.length; i++) {
+    showToast(`🪄 正在智慧瘦身第 ${i + 1} / ${pages.length} 頁...`);
+    pages[i].src = await smartOptimizeDataUrl(pages[i].src, presetKey);
+  }
+  saveLibraryToLocal(false);
+  updateUI();
+  const afterMB = estimateBookSizeMB(currentBook);
+  showToast(`🎉 瘦身完成！總容量從 ${beforeMB} MB 降至 ${afterMB} MB`);
+});
+
+function renderThumbnails() {
+  const grid = document.getElementById("thumb-grid");
   grid.innerHTML = "";
-  filtered.forEach((item, idx) => {
-    const card = document.createElement("article");
-    card.className = "app-card";
-    const tagsHtml = (item.tags || [])
-      .map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`)
-      .join("");
+  const pages = currentBook.pages;
+
+  if (pages.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:20px;font-size:13px;">目前尚無頁面</div>`;
+    return;
+  }
+
+  pages.forEach((p, idx) => {
+    const kb = p.src ? Math.round((p.src.length * 0.75) / 1024) : 0;
+    const card = document.createElement("div");
+    card.className = "thumb-card" + (idx === currentIndex ? " active" : "");
+
+    const actionsHtml = isReaderOnly
+      ? ""
+      : `<div class="thumb-actions">
+          <button data-act="prev" title="往前移">◀</button>
+          <button data-act="next" title="往後移">▶</button>
+          <button data-act="rot" title="旋轉 90°">↻</button>
+          <button data-act="edit" title="編輯頁碼與說明">✏️</button>
+          <button data-act="del" class="danger" style="grid-column:span 4;" title="刪除此頁">🗑️ 刪除此頁</button>
+        </div>`;
+
+    const labelText = isReaderOnly
+      ? `${idx + 1}. ${p.label}｜${p.title}`
+      : `${idx + 1}. ${p.label}｜${p.title} (${kb}KB)`;
 
     card.innerHTML = `
-      <div class="card-roller-top"></div>
-      <svg class="card-watermark" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
-        <path d="M52 8v48h-3V8h3zm-1 14c-10-4-19 1-25 8 9 1 18-2 25-8zm0 16c-9-3-17 1-22 7 8 1 16-2 22-7z"/>
-      </svg>
-      <div class="card-inner">
-        <div class="card-top">
-          <div class="card-header-row">
-            <span class="cat-seal">${getCategoryIcon(item.category)} ${escapeHtml(item.category)}</span>
-            <span class="scroll-no">卷之${idx + 1}</span>
-          </div>
-          <h2 class="app-title">${escapeHtml(item.title)}</h2>
-          <p class="app-desc">${escapeHtml(item.desc)}</p>
-          <div class="tag-list">${tagsHtml}</div>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">🚀 開啟程式</a>
-          <button class="btn" data-act="copy">🔗 複製連結</button>
-          <button class="btn" data-act="qr">📱 QR Code</button>
-        </div>
-      </div>
-      <div class="card-roller-bottom"></div>
+      <img src="${p.src}" alt="${p.label}">
+      <div class="thumb-title">${labelText}</div>
+      ${actionsHtml}
     `;
-
-    card.querySelector('[data-act="copy"]').addEventListener("click", () => {
-      copyTextToClipboard(item.url, `已複製《${item.title}》網址，可直接貼到 LINE 或 FB 分享！`);
+    card.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (btn && !isReaderOnly) {
+        e.stopPropagation();
+        const act = btn.dataset.act;
+        if (act === "prev" && idx > 0) {
+          [pages[idx - 1], pages[idx]] = [pages[idx], pages[idx - 1]];
+          if (currentIndex === idx) currentIndex--;
+          else if (currentIndex === idx - 1) currentIndex++;
+          saveLibraryToLocal(true);
+          updateUI();
+        } else if (act === "next" && idx < pages.length - 1) {
+          [pages[idx + 1], pages[idx]] = [pages[idx], pages[idx + 1]];
+          if (currentIndex === idx) currentIndex++;
+          else if (currentIndex === idx + 1) currentIndex--;
+          saveLibraryToLocal(true);
+          updateUI();
+        } else if (act === "rot") {
+          rotatePage90(idx);
+        } else if (act === "edit") {
+          openPageEditModal(idx);
+        } else if (act === "del") {
+          pages.splice(idx, 1);
+          if (currentIndex >= pages.length) currentIndex = Math.max(0, pages.length - 1);
+          saveLibraryToLocal(true);
+          updateUI();
+        }
+        return;
+      }
+      goToPage(idx, true);
     });
-    card.querySelector('[data-act="qr"]').addEventListener("click", () => {
-      openQrModal(item.title, item.url);
-    });
-
     grid.appendChild(card);
   });
 }
 
-function copyTextToClipboard(text, successMsg) {
-  const textarea = document.createElement("textarea");
-  textarea.value = text;
-  textarea.style.position = "fixed";
-  textarea.style.opacity = "0";
-  document.body.appendChild(textarea);
-  textarea.focus();
-  textarea.select();
+function copyTextHelper(text, msg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
   try {
     document.execCommand("copy");
-    showToast(successMsg);
+    showToast(msg);
   } catch (e) {
-    showToast("⚠️ 複製失敗，請手動選取網址複製");
+    showToast("⚠️ 複製失敗，請手動選取複製");
   }
-  textarea.remove();
+  ta.remove();
 }
 
-const QRCodeEngine = (function () {
-  const EXP = new Array(256);
-  const LOG = new Array(256);
-  for (let i = 0; i < 8; i++) EXP[i] = 1 << i;
-  for (let i = 8; i < 256; i++) {
-    EXP[i] = EXP[i - 4] ^ EXP[i - 5] ^ EXP[i - 6] ^ EXP[i - 8];
-  }
-  for (let i = 0; i < 255; i++) LOG[EXP[i]] = i;
+function renderShelfList() {
+  const listEl = document.getElementById("shelf-list");
+  listEl.innerHTML = "";
 
-  function glog(n) { return LOG[n]; }
-  function gexp(n) {
-    while (n < 0) n += 255;
-    while (n >= 256) n -= 255;
-    return EXP[n];
-  }
+  const ebookCount = library.filter(b => (b.kind || "ebook") === "ebook").length;
+  const albumCount = library.filter(b => b.kind === "album").length;
+  document.querySelectorAll("#shelf-tabs .shelf-tab-btn").forEach(btn => {
+    const k = btn.dataset.kind;
+    btn.classList.toggle("active", k === shelfFilterKind);
+    if (k === "all") btn.textContent = `📚 全部館藏 (${library.length})`;
+    else if (k === "ebook") btn.textContent = `📖 電子書 (${ebookCount})`;
+    else if (k === "album") btn.textContent = `🖼️ 電子相簿 (${albumCount})`;
+  });
 
-  function polyMultiply(p1, p2) {
-    const res = new Array(p1.length + p2.length - 1).fill(0);
-    for (let i = 0; i < p1.length; i++) {
-      for (let j = 0; j < p2.length; j++) {
-        res[i + j] ^= gexp(glog(p1[i]) + glog(p2[j]));
-      }
-    }
-    return res;
-  }
+  const filtered = library.filter(b => {
+    if (shelfFilterKind === "all") return true;
+    return (b.kind || "ebook") === shelfFilterKind;
+  });
 
-  function getErrorCorrectPoly(ecLength) {
-    let a = [1];
-    for (let i = 0; i < ecLength; i++) {
-      a = polyMultiply(a, [1, gexp(i)]);
-    }
-    return a;
-  }
-
-  const VERSION_INFO = [
-    null,
-    { size: 21, total: 26, ec: 7, blocks: [1, 26, 19] },
-    { size: 25, total: 44, ec: 10, blocks: [1, 44, 34] },
-    { size: 29, total: 70, ec: 15, blocks: [1, 70, 55] },
-    { size: 33, total: 100, ec: 20, blocks: [1, 100, 80] },
-    { size: 37, total: 134, ec: 26, blocks: [1, 134, 108] },
-    { size: 41, total: 172, ec: 18, blocks: [2, 86, 68] },
-    { size: 45, total: 196, ec: 20, blocks: [2, 98, 78] },
-    { size: 49, total: 242, ec: 24, blocks: [2, 121, 97] },
-    { size: 53, total: 292, ec: 30, blocks: [2, 146, 116] },
-    { size: 57, total: 346, ec: 18, blocks: [2, 86, 68, 2, 87, 69] }
-  ];
-
-  const ALIGN_POS = [
-    null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
-    [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
-  ];
-
-  function encodeBytes(text) {
-    const utf8 = new TextEncoder().encode(text);
-    let ver = 1;
-    for (; ver <= 10; ver++) {
-      const info = VERSION_INFO[ver];
-      const cap = ver <= 9 ? info.blocks[2] - 2 : (info.blocks[2] * 2 + info.blocks[5] * 2) - 3;
-      if (utf8.length <= cap) break;
-    }
-    if (ver > 10) ver = 10;
-
-    const info = VERSION_INFO[ver];
-    const bits = [];
-    const pushBits = (val, len) => {
-      for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
-    };
-
-    pushBits(4, 4);
-    pushBits(utf8.length, ver <= 9 ? 8 : 16);
-    for (let i = 0; i < utf8.length; i++) pushBits(utf8[i], 8);
-
-    const totalDataCodewords = ver <= 9
-      ? info.blocks[0] * info.blocks[2]
-      : info.blocks[0] * info.blocks[2] + info.blocks[3] * info.blocks[5];
-
-    const maxBits = totalDataCodewords * 8;
-    pushBits(0, Math.min(4, maxBits - bits.length));
-    while (bits.length % 8 !== 0) bits.push(0);
-
-    const dataBytes = [];
-    for (let i = 0; i < bits.length; i += 8) {
-      let b = 0;
-      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
-      dataBytes.push(b);
-    }
-    let padToggle = true;
-    while (dataBytes.length < totalDataCodewords) {
-      dataBytes.push(padToggle ? 0xec : 0x11);
-      padToggle = !padToggle;
-    }
-
-    const blockList = [];
-    let offset = 0;
-    for (let g = 0; g < info.blocks.length; g += 3) {
-      const count = info.blocks[g];
-      const totalC = info.blocks[g + 1];
-      const dataC = info.blocks[g + 2];
-      const ecC = totalC - dataC;
-      const rsPoly = getErrorCorrectPoly(ecC);
-
-      for (let b = 0; b < count; b++) {
-        const dc = dataBytes.slice(offset, offset + dataC);
-        offset += dataC;
-        const msg = dc.concat(new Array(ecC).fill(0));
-        for (let i = 0; i < dataC; i++) {
-          const factor = msg[i];
-          if (factor !== 0) {
-            for (let j = 0; j < rsPoly.length; j++) {
-              msg[i + j] ^= gexp(glog(rsPoly[j]) + glog(factor));
-            }
-          }
-        }
-        blockList.push({ dc, ec: msg.slice(dataC) });
-      }
-    }
-
-    const finalCodewords = [];
-    const maxDc = Math.max(...blockList.map(b => b.dc.length));
-    for (let i = 0; i < maxDc; i++) {
-      for (const b of blockList) if (i < b.dc.length) finalCodewords.push(b.dc[i]);
-    }
-    const maxEc = Math.max(...blockList.map(b => b.ec.length));
-    for (let i = 0; i < maxEc; i++) {
-      for (const b of blockList) if (i < b.ec.length) finalCodewords.push(b.ec[i]);
-    }
-
-    const size = info.size;
-    const modules = Array.from({ length: size }, () => new Array(size).fill(null));
-    const isFunc = Array.from({ length: size }, () => new Array(size).fill(false));
-
-    function setFunc(r, c, val) {
-      if (r >= 0 && r < size && c >= 0 && c < size) {
-        modules[r][c] = val;
-        isFunc[r][c] = true;
-      }
-    }
-
-    function placeFinder(row, col) {
-      for (let r = -1; r <= 7; r++) {
-        for (let c = -1; c <= 7; c++) {
-          const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-          const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-          const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
-          setFunc(row + r, col + c, inOuter && (onBorder || inInner));
-        }
-      }
-    }
-
-    placeFinder(0, 0);
-    placeFinder(size - 7, 0);
-    placeFinder(0, size - 7);
-
-    const pos = ALIGN_POS[ver];
-    for (let i = 0; i < pos.length; i++) {
-      for (let j = 0; j < pos.length; j++) {
-        const r = pos[i], c = pos[j];
-        if (isFunc[r][c]) continue;
-        for (let dr = -2; dr <= 2; dr++) {
-          for (let dc = -2; dc <= 2; dc++) {
-            setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-          }
-        }
-      }
-    }
-
-    for (let i = 8; i < size - 8; i++) {
-      if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0);
-      if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0);
-    }
-
-    for (let i = 0; i < 9; i++) {
-      if (!isFunc[8][i]) setFunc(8, i, false);
-      if (!isFunc[i][8]) setFunc(i, 8, false);
-    }
-    for (let i = 0; i < 8; i++) {
-      if (!isFunc[8][size - 1 - i]) setFunc(8, size - 1 - i, false);
-      if (!isFunc[size - 1 - i][8]) setFunc(size - 1 - i, 8, false);
-    }
-    setFunc(size - 8, 8, true);
-
-    if (ver >= 7) {
-      let vBits = ver << 12;
-      let rem = vBits;
-      for (let i = 17; i >= 12; i--) {
-        if ((rem >>> i) & 1) rem ^= (0x1f25 << (i - 12));
-      }
-      vBits |= rem;
-      for (let i = 0; i < 18; i++) {
-        const bit = ((vBits >>> i) & 1) === 1;
-        const a = Math.floor(i / 3), b = size - 11 + (i % 3);
-        setFunc(a, b, bit);
-        setFunc(b, a, bit);
-      }
-    }
-
-    let bitIdx = 0;
-    const totalBits = finalCodewords.length * 8;
-    let dirUp = true;
-    for (let col = size - 1; col > 0; col -= 2) {
-      if (col === 6) col--;
-      for (let step = 0; step < size; step++) {
-        const r = dirUp ? size - 1 - step : step;
-        for (let dx = 0; dx < 2; dx++) {
-          const c = col - dx;
-          if (isFunc[r][c]) continue;
-          let bit = false;
-          if (bitIdx < totalBits) {
-            const cw = finalCodewords[bitIdx >>> 3];
-            bit = ((cw >>> (7 - (bitIdx & 7))) & 1) === 1;
-            bitIdx++;
-          }
-          if ((r + c) % 2 === 0) bit = !bit;
-          modules[r][c] = bit;
-        }
-      }
-      dirUp = !dirUp;
-    }
-
-    const fmt = 0x77c4;
-    for (let i = 0; i < 15; i++) {
-      const bit = ((fmt >>> i) & 1) === 1;
-      if (i < 6) modules[8][i] = bit;
-      else if (i < 8) modules[8][i + 1] = bit;
-      else modules[8][size - 15 + i] = bit;
-
-      if (i < 8) modules[size - 1 - i][8] = bit;
-      else if (i < 9) modules[15 - i][8] = bit;
-      else modules[14 - i][8] = bit;
-    }
-
-    return modules;
-  }
-
-  function createCanvas(text, pxSize = 230) {
-    const matrix = encodeBytes(text);
-    const count = matrix.length;
-    const quiet = 2;
-    const total = count + quiet * 2;
-    const scale = Math.max(4, Math.floor(pxSize / total));
-    const finalSize = total * scale;
-
-    const canvas = document.createElement("canvas");
-    canvas.width = finalSize;
-    canvas.height = finalSize;
-    const ctx = canvas.getContext("2d");
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, finalSize, finalSize);
-    ctx.fillStyle = "#231f20";
-
-    for (let r = 0; r < count; r++) {
-      for (let c = 0; c < count; c++) {
-        if (matrix[r][c]) {
-          ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
-        }
-      }
-    }
-    return canvas;
-  }
-
-  return { createCanvas };
-})();
-
-const qrModal = document.getElementById("qr-modal");
-function openQrModal(title, url) {
-  currentQrUrl = url;
-  document.getElementById("qr-modal-title").textContent = `📱 ${title}`;
-  document.getElementById("qr-url-text").textContent = url;
-  document.getElementById("qr-open-link").href = url;
-  const container = document.getElementById("qr-container");
-  container.innerHTML = "";
-  container.appendChild(QRCodeEngine.createCanvas(url, 230));
-  qrModal.classList.add("open");
-}
-document.getElementById("close-qr-btn").addEventListener("click", () => {
-  qrModal.classList.remove("open");
-});
-qrModal.addEventListener("click", (e) => {
-  if (e.target === qrModal) qrModal.classList.remove("open");
-});
-document.getElementById("qr-copy-btn").addEventListener("click", () => {
-  copyTextToClipboard(currentQrUrl, "已複製連結，可貼到 LINE 或 FB 傳送！");
-});
-
-const authModal = document.getElementById("auth-modal");
-const authForm = document.getElementById("auth-form");
-const passcodeInput = document.getElementById("passcode-input");
-const toggleMaskBtn = document.getElementById("toggle-mask-btn");
-const passcodeError = document.getElementById("passcode-error");
-const studioModal = document.getElementById("studio-modal");
-
-toggleMaskBtn.addEventListener("click", () => {
-  const isMasked = passcodeInput.classList.toggle("masked");
-  toggleMaskBtn.textContent = isMasked ? "🙈" : "👁️";
-  passcodeInput.focus();
-});
-
-function isStudioUnlocked() {
-  try {
-    return sessionStorage.getItem(AUTH_SESSION_KEY) === "1";
-  } catch (e) {
-    return false;
-  }
-}
-
-function openStudioDirectly() {
-  renderManageList();
-  studioModal.classList.add("open");
-}
-
-document.getElementById("open-studio-btn").addEventListener("click", () => {
-  if (isStudioUnlocked()) {
-    openStudioDirectly();
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div style="text-align:center;color:#94a3b8;padding:24px;font-size:13px;">此分類目前尚無作品，可點上方按鈕新增或登錄雲端硬碟連結</div>`;
     return;
   }
-  passcodeInput.value = "";
-  passcodeInput.classList.remove("masked");
-  toggleMaskBtn.textContent = "👁️";
-  passcodeError.textContent = "";
-  authModal.classList.add("open");
-  setTimeout(() => passcodeInput.focus(), 60);
-});
 
-document.getElementById("close-auth-btn").addEventListener("click", () => {
-  authModal.classList.remove("open");
-});
-authModal.addEventListener("click", (e) => {
-  if (e.target === authModal) authModal.classList.remove("open");
-});
+  filtered.forEach((book) => {
+    const isCurrent = book.id === currentBook.id;
+    const isAlbum = book.kind === "album";
+    const mb = estimateBookSizeMB(book);
+    const hasPages = book.pages && book.pages.length > 0;
+    const hasCloud = Boolean(book.cloudUrl && book.cloudUrl.trim());
 
-authForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const val = passcodeInput.value.trim();
-  if (val === STUDIO_PASSCODE) {
-    try {
-      sessionStorage.setItem(AUTH_SESSION_KEY, "1");
-    } catch (err) {}
-    authModal.classList.remove("open");
-    showToast("🔓 印信驗證通過，歡迎進入造紙工坊！");
-    openStudioDirectly();
-  } else {
-    passcodeError.textContent = "密語不符，請重新輸入工坊掌印密語";
-    passcodeInput.select();
-  }
-});
+    const item = document.createElement("div");
+    item.className = "shelf-item" + (isCurrent ? " current" : "");
 
-const appForm = document.getElementById("app-form");
-const editIndexInput = document.getElementById("edit-index");
-const saveAppBtn = document.getElementById("save-app-btn");
-const cancelEditBtn = document.getElementById("cancel-edit-btn");
+    const cloudRowHtml = hasCloud
+      ? `<div class="shelf-cloud-row">
+          <span class="shelf-cloud-url" title="${book.cloudUrl}">☁️ ${book.cloudUrl}</span>
+          <div class="toolbar-group">
+            <a href="${book.cloudUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+              <button type="button" class="success" style="padding:3px 8px;font-size:11.5px;">🌐 開啟雲端</button>
+            </a>
+            <button type="button" data-act="copy-cloud" style="padding:3px 8px;font-size:11.5px;">🔗 複製連結</button>
+          </div>
+        </div>`
+      : "";
 
-function resetForm() {
-  appForm.reset();
-  editIndexInput.value = "-1";
-  saveAppBtn.textContent = "＋ 新增至造紙工坊";
-  cancelEditBtn.style.display = "none";
-}
-
-function renderManageList() {
-  const list = document.getElementById("manage-list");
-  list.innerHTML = "";
-  apps.forEach((item, idx) => {
-    const row = document.createElement("div");
-    row.className = "manage-item";
-    row.innerHTML = `
-      <div class="manage-item-info">
-        <strong>${idx + 1}. ${escapeHtml(item.title)}</strong>
-        <span>${getCategoryIcon(item.category)} ${escapeHtml(item.category)} ｜ ${escapeHtml(item.url)}</span>
+    item.innerHTML = `
+      <div class="shelf-item-top">
+        <div class="shelf-meta">
+          <strong>
+            <span class="badge ${isAlbum ? "album-badge" : ""}">${isAlbum ? "🖼️ 電子相簿" : "📖 電子書"}</span>
+            <span>${book.title} ${isCurrent ? "（目前開啟）" : ""}</span>
+          </strong>
+          <span>
+            ${book.subtitle || "未填寫備註"} ・
+            ${hasPages ? `本機已載入 ${book.pages.length} ${isAlbum ? "張" : "頁"}（約 ${mb} MB）` : "雲端連結書目"}
+          </span>
+        </div>
+        <div class="toolbar-group">
+          ${!isCurrent ? `<button data-act="open" class="primary">開啟</button>` : ""}
+          ${!isReaderOnly ? `<button data-act="dup" title="複製">複製</button>` : ""}
+          ${(!isReaderOnly && library.length > 1) ? `<button data-act="remove" class="danger">刪除</button>` : ""}
+        </div>
       </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm" data-act="up" title="上移">▲</button>
-        <button type="button" class="btn btn-sm" data-act="down" title="下移">▼</button>
-        <button type="button" class="btn btn-sm" data-act="edit">✏️ 編輯</button>
-        <button type="button" class="btn btn-sm" style="color:var(--cinnabar);" data-act="del">🗑️</button>
-      </div>
+      ${cloudRowHtml}
     `;
 
-    row.querySelector('[data-act="up"]').addEventListener("click", () => {
-      if (idx === 0) return;
-      [apps[idx - 1], apps[idx]] = [apps[idx], apps[idx - 1]];
-      saveApps();
-      refreshAll();
+    item.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.act;
+        if (act === "copy-cloud") {
+          copyTextHelper(book.cloudUrl, `🔗 已複製《${book.title}》的雲端硬碟連結！`);
+        } else if (act === "open") {
+          currentBook = book;
+          currentIndex = 0;
+          resetZoom(true);
+          saveLibraryToLocal(true);
+          updateUI();
+          document.getElementById("shelf-modal").classList.remove("open");
+          showToast(`${isAlbum ? "🖼️" : "📖"} 已切換至《${book.title}》`);
+        } else if (act === "dup") {
+          const copy = JSON.parse(JSON.stringify(book));
+          copy.id = generateId();
+          copy.title = book.title + " (複本)";
+          copy.updatedAt = Date.now();
+          mergeBooksIntoLibrary([copy]);
+          currentBook = copy;
+          currentIndex = 0;
+          saveLibraryToLocal(false);
+          updateUI();
+          renderShelfList();
+          showToast(`📋 已複製《${copy.title}》`);
+        } else if (act === "remove") {
+          const targetId = book.id;
+          library = library.filter(b => b.id !== targetId);
+          if (currentBook.id === targetId) {
+            currentBook = library[0];
+            currentIndex = 0;
+          }
+          try {
+            localStorage.setItem(STORAGE_KEY_BOOKS, JSON.stringify(library));
+            localStorage.setItem(STORAGE_KEY_ACTIVE_ID, currentBook.id);
+          } catch (e) {}
+          updateUI();
+          renderShelfList();
+          showToast("🗑️ 已從書櫃移除");
+        }
+      });
     });
-    row.querySelector('[data-act="down"]').addEventListener("click", () => {
-      if (idx === apps.length - 1) return;
-      [apps[idx + 1], apps[idx]] = [apps[idx], apps[idx + 1]];
-      saveApps();
-      refreshAll();
-    });
-    row.querySelector('[data-act="edit"]').addEventListener("click", () => {
-      editIndexInput.value = String(idx);
-      document.getElementById("f-title").value = item.title;
-      document.getElementById("f-category").value = item.category;
-      document.getElementById("f-url").value = item.url;
-      document.getElementById("f-tags").value = (item.tags || []).join(", ");
-      document.getElementById("f-desc").value = item.desc;
-      saveAppBtn.textContent = "✅ 儲存修改";
-      cancelEditBtn.style.display = "inline-flex";
-      appForm.scrollIntoView({ behavior: "smooth" });
-    });
-    row.querySelector('[data-act="del"]').addEventListener("click", () => {
-      apps.splice(idx, 1);
-      saveApps();
-      refreshAll();
-      showToast("已移除該項數位紙卷（匯出並上傳 GitHub 後全網同步）");
-    });
-
-    list.appendChild(row);
+    listEl.appendChild(item);
   });
 }
 
-appForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const title = document.getElementById("f-title").value.trim();
-  const category = document.getElementById("f-category").value;
-  const url = document.getElementById("f-url").value.trim();
-  const tagsRaw = document.getElementById("f-tags").value.trim();
-  const desc = document.getElementById("f-desc").value.trim();
+document.querySelectorAll("#shelf-tabs .shelf-tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    shelfFilterKind = btn.dataset.kind;
+    renderShelfList();
+  });
+});
 
-  const tags = tagsRaw
-    ? tagsRaw.split(/[,，、]/).map(s => s.trim()).filter(Boolean)
-    : ["AI 協作"];
+function stopKenBurns() {
+  if (kenBurnsTimer) {
+    clearTimeout(kenBurnsTimer);
+    kenBurnsTimer = null;
+    document.getElementById("kenburns-btn").classList.remove("active-toggle");
+  }
+}
 
-  const entry = { title, category, url, tags, desc };
-  const editIdx = parseInt(editIndexInput.value, 10);
+function startKenBurns() {
+  if (currentBook.pages.length === 0) {
+    showToast("⚠️ 請先匯入照片再啟動運鏡");
+    return;
+  }
+  stopKenBurns();
+  document.getElementById("kenburns-btn").classList.add("active-toggle");
+  const w = bookCard.clientWidth;
 
-  if (editIdx >= 0 && apps[editIdx]) {
-    apps[editIdx] = entry;
-    showToast(`✅ 已更新《${title}》`);
-  } else {
-    apps.unshift(entry);
-    showToast(`🎉 已新增《${title}》，請記得匯出並上傳 GitHub 同步！`);
+  if (currentBook.layout === "single") {
+    zoomScale = 1.45;
+    panX = 0;
+    panY = -bookCard.clientHeight * 0.14;
+    applyTransform(false);
+
+    kenBurnsTimer = setTimeout(() => {
+      panY = bookCard.clientHeight * 0.14;
+      applyTransform(false);
+
+      kenBurnsTimer = setTimeout(() => {
+        resetZoom(false);
+        kenBurnsTimer = setTimeout(() => {
+          if (currentIndex < currentBook.pages.length - 1) {
+            goToPage(currentIndex + 1, true);
+            setTimeout(startKenBurns, 800);
+          } else {
+            stopKenBurns();
+            showToast("🎬 自動運鏡播放完畢");
+          }
+        }, 1300);
+      }, 2400);
+    }, 2400);
+    return;
   }
 
-  saveApps();
-  resetForm();
-  refreshAll();
+  zoomScale = 1.65;
+  panX = w * 0.32;
+  panY = 0;
+  applyTransform(false);
+
+  kenBurnsTimer = setTimeout(() => {
+    panX = -w * 0.32;
+    applyTransform(false);
+
+    kenBurnsTimer = setTimeout(() => {
+      resetZoom(false);
+      kenBurnsTimer = setTimeout(() => {
+        if (currentIndex < currentBook.pages.length - 1) {
+          goToPage(currentIndex + 1, true);
+          setTimeout(startKenBurns, 800);
+        } else {
+          stopKenBurns();
+          showToast("🎬 自動運鏡播放完畢");
+        }
+      }, 1400);
+    }, 2800);
+  }, 2600);
+}
+
+bookCard.addEventListener("pointerdown", (e) => {
+  if (isFlipping || currentBook.pages.length === 0) return;
+  stopKenBurns();
+  isDragging = true;
+  hasMovedDuringDrag = false;
+  dragStartX = e.clientX - panX;
+  dragStartY = e.clientY - panY;
 });
 
-cancelEditBtn.addEventListener("click", resetForm);
-
-document.getElementById("close-studio-btn").addEventListener("click", () => {
-  studioModal.classList.remove("open");
-});
-studioModal.addEventListener("click", (e) => {
-  if (e.target === studioModal) studioModal.classList.remove("open");
-});
-
-document.getElementById("reset-default-btn").addEventListener("click", () => {
-  apps = JSON.parse(JSON.stringify(APPS_DATA));
-  saveApps();
-  resetForm();
-  refreshAll();
-  showToast("↺ 已還原為預設作品清單");
+window.addEventListener("pointermove", (e) => {
+  if (!isDragging) return;
+  const nx = e.clientX - dragStartX;
+  const ny = e.clientY - dragStartY;
+  if (Math.abs(nx - panX) > 5 || Math.abs(ny - panY) > 5) {
+    hasMovedDuringDrag = true;
+  }
+  if (zoomScale > 1.02) {
+    panX = nx;
+    panY = ny;
+    applyTransform(true);
+  }
 });
 
-document.getElementById("export-html-btn").addEventListener("click", () => {
-  studioModal.classList.remove("open");
-  qrModal.classList.remove("open");
-  authModal.classList.remove("open");
+window.addEventListener("pointerup", (e) => {
+  if (!isDragging) return;
+  isDragging = false;
+
+  if (zoomScale <= 1.02 && hasMovedDuringDrag) {
+    const dx = (e.clientX - dragStartX) - panX;
+    if (dx < -60) goToPage(currentIndex + 1, true);
+    else if (dx > 60) goToPage(currentIndex - 1, true);
+    return;
+  }
+
+  if (!hasMovedDuringDrag && currentBook.pages.length > 0) {
+    if (zoomScale > 1.02) {
+      resetZoom(false);
+    } else {
+      const rect = bookCard.getBoundingClientRect();
+      const clickX = e.clientX - rect.left - rect.width / 2;
+      const clickY = e.clientY - rect.top - rect.height / 2;
+      zoomScale = 1.95;
+      panX = -clickX * (zoomScale - 1);
+      panY = -clickY * (zoomScale - 1);
+      applyTransform(false);
+    }
+  }
+});
+
+bookCard.addEventListener("wheel", (e) => {
+  if (currentBook.pages.length === 0) return;
+  e.preventDefault();
+  stopKenBurns();
+  const delta = e.deltaY < 0 ? 0.25 : -0.25;
+  zoomScale = Math.min(3.5, Math.max(1, zoomScale + delta));
+  if (zoomScale === 1) {
+    panX = 0;
+    panY = 0;
+  }
+  applyTransform(true);
+}, { passive: false });
+
+const exportModal = document.getElementById("export-modal");
+document.getElementById("export-btn").addEventListener("click", () => {
+  if (currentBook.pages.length === 0) {
+    showToast("⚠️ 請先匯入至少 1 張照片再匯出離線檔！");
+    return;
+  }
+  const mb = estimateBookSizeMB(currentBook);
+  const kindLabel = currentBook.kind === "album" ? "電子相簿" : "電子書";
+  document.getElementById("export-summary-text").textContent =
+    `【${kindLabel}】《${currentBook.title}》（共 ${currentBook.pages.length} 頁 · 約 ${mb} MB）`;
+  document.getElementById("export-cloud-url-input").value = currentBook.cloudUrl || "";
+  exportModal.classList.add("open");
+});
+document.getElementById("close-export-modal").addEventListener("click", () => {
+  exportModal.classList.remove("open");
+});
+
+document.getElementById("save-export-cloud-url-btn").addEventListener("click", () => {
+  const urlVal = document.getElementById("export-cloud-url-input").value.trim();
+  currentBook.cloudUrl = urlVal;
+  saveLibraryToLocal(true);
+  updateUI();
+  showToast(urlVal ? "✅ 已將雲端硬碟連結登錄至書櫃！" : "已清除雲端硬碟連結");
+});
+
+// 做法 2 核心：一鍵匯出內建完整書櫃清單的 index.html（不含多餘大圖以確保體積輕巧，覆蓋公開網頁後所有人打開書櫃直接看到全部書目與雲端連結）
+document.getElementById("export-public-portal-btn").addEventListener("click", () => {
+  document.getElementById("drawer").classList.remove("open");
+  document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
 
   setTimeout(() => {
-    const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    const serializedApps = JSON.stringify(apps, null, 2).replace(/<\/script/gi, "<\\/script");
-    const targetRegex = /const APPS_DATA = \[[\s\S]*?\];/;
+    const publicShelfPayload = library.map(b => ({
+      id: b.id,
+      kind: b.kind || "ebook",
+      title: b.title,
+      subtitle: b.subtitle || "",
+      cloudUrl: b.cloudUrl || "",
+      layout: b.layout || (b.kind === "album" ? "single" : "spread"),
+      qualityPreset: b.qualityPreset || "hd",
+      updatedAt: b.updatedAt || Date.now(),
+      pages: []
+    }));
 
-    if (!targetRegex.test(rawHtml)) {
-      showToast("⚠️ 匯出資料置換失敗");
-      return;
-    }
+    const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const serializedShelf = JSON.stringify(publicShelfPayload, null, 2).replace(/<\/script/gi, "<\\/script");
+    const shelfMarkerRegex = /\/\*__PUBLIC_SHELF__\*\/[\s\S]*?\/\*__END_PUBLIC_SHELF__\*\//;
+    const bookMarkerRegex = /\/\*__EMBEDDED_BOOK__\*\/[\s\S]*?\/\*__END_EMBEDDED_BOOK__\*\//;
+    const modeMarkerRegex = /\/\*__READER_ONLY__\*\/[\s\S]*?\/\*__END_READER_ONLY__\*\//;
 
-    const updatedHtml = rawHtml.replace(targetRegex, `const APPS_DATA = ${serializedApps};`);
-    const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+    let finalHtml = docHtml.replace(
+      shelfMarkerRegex,
+      `/*__PUBLIC_SHELF__*/ ${serializedShelf} /*__END_PUBLIC_SHELF__*/`
+    );
+    finalHtml = finalHtml.replace(
+      bookMarkerRegex,
+      `/*__EMBEDDED_BOOK__*/ null /*__END_EMBEDDED_BOOK__*/`
+    );
+    finalHtml = finalHtml.replace(
+      modeMarkerRegex,
+      `/*__READER_ONLY__*/ false /*__END_READER_ONLY__*/`
+    );
+
+    const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -1785,23 +2028,373 @@ document.getElementById("export-html-btn").addEventListener("click", () => {
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast("💾 已匯出最新 index.html，上傳覆蓋 GitHub Pages 即可全網同步！");
-  }, 100);
+    showToast(`🌐 已匯出含最新 ${publicShelfPayload.length} 筆書櫃的 index.html，覆蓋公開網頁即可全網同步！`);
+  }, 120);
 });
 
-document.getElementById("search-input").addEventListener("input", (e) => {
-  searchQuery = e.target.value;
-  renderAppsGrid();
-});
+function buildExportHtmlBlob(readerOnlyMode) {
+  document.getElementById("drawer").classList.remove("open");
+  document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
 
-function refreshAll() {
-  renderCategoryTabs();
-  renderAppsGrid();
-  renderManageList();
+  const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const serializedBook = JSON.stringify(currentBook).replace(/<\/script/gi, "<\\/script");
+
+  const bookMarkerRegex = /\/\*__EMBEDDED_BOOK__\*\/[\s\S]*?\/\*__END_EMBEDDED_BOOK__\*\//;
+  const modeMarkerRegex = /\/\*__READER_ONLY__\*\/[\s\S]*?\/\*__END_READER_ONLY__\*\//;
+
+  let finalHtml = docHtml.replace(
+    bookMarkerRegex,
+    `/*__EMBEDDED_BOOK__*/ ${serializedBook} /*__END_EMBEDDED_BOOK__*/`
+  );
+  finalHtml = finalHtml.replace(
+    modeMarkerRegex,
+    `/*__READER_ONLY__*/ ${readerOnlyMode ? "true" : "false"} /*__END_READER_ONLY__*/`
+  );
+
+  const safeTitle = (currentBook.title || "互動作品").replace(/[\\/:*?"<>|]/g, "_");
+  const kindTag = currentBook.kind === "album" ? "電子相簿" : "電子書";
+  const modeTag = readerOnlyMode ? "純閱讀版" : "完整工作站版";
+  const fileName = `${safeTitle}_${kindTag}_${modeTag}.html`;
+  const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+  return { blob, fileName };
 }
 
-loadApps();
-refreshAll();
+function triggerDirectDownload(blob, fileName, modeLabel) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast(`🎉 已下載「${fileName}」（${modeLabel}）！`);
+}
+
+function executeExportHtml(readerOnlyMode, useNativeShare = false) {
+  if (isReaderOnly) {
+    showToast("📖 此為純閱讀分享版，直接點選書頁或頁次目錄即可翻閱");
+    return;
+  }
+  const mb = estimateBookSizeMB(currentBook);
+  const modeLabel = readerOnlyMode ? "純閱讀分享版" : "完整工作站版";
+  if (readerOnlyMode === false) {
+    showToast(`🛠️ 正在產生「${modeLabel}」（約 ${mb} MB）...`);
+  }
+
+  setTimeout(async () => {
+    const { blob, fileName } = buildExportHtmlBlob(readerOnlyMode);
+
+    if (useNativeShare && navigator.share && navigator.canShare) {
+      try {
+        const file = new File([blob], fileName, { type: "text/html" });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: currentBook.title || "3D 互動電子書"
+          });
+          exportModal.classList.add("open");
+          showToast(`☁️ 已開啟分享面板，存入雲端後可把連結貼回下方登錄書櫃`);
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          exportModal.classList.add("open");
+          return;
+        }
+      }
+      showToast("ℹ️ 目前瀏覽器不支援直接傳檔，已自動改為下載本機檔案");
+    }
+
+    triggerDirectDownload(blob, fileName, modeLabel);
+  }, 120);
+}
+
+document.getElementById("do-export-reader-btn").addEventListener("click", () => executeExportHtml(true, false));
+document.getElementById("do-share-reader-btn").addEventListener("click", () => executeExportHtml(true, true));
+document.getElementById("do-export-studio-btn").addEventListener("click", () => executeExportHtml(false, false));
+document.getElementById("do-share-studio-btn").addEventListener("click", () => executeExportHtml(false, true));
+
+document.getElementById("export-json-btn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(library)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `我的3D書櫃與雲端連結清單.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast("📤 已匯出書櫃清單 (.json)");
+});
+
+document.getElementById("import-json-input").addEventListener("change", function () {
+  const file = this.files && this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+      if (Array.isArray(imported)) {
+        mergeBooksIntoLibrary(imported);
+        saveLibraryToLocal(false);
+        renderShelfList();
+        showToast(`📥 已合併匯入書櫃清單！`);
+      } else if (imported && Array.isArray(imported.pages)) {
+        const normalized = normalizeBookItem(imported);
+        normalized.id = generateId();
+        mergeBooksIntoLibrary([normalized]);
+        currentBook = normalized;
+        currentIndex = 0;
+        saveLibraryToLocal(false);
+        updateUI();
+        renderShelfList();
+        showToast(`📥 已載入《${normalized.title}》`);
+      } else {
+        showToast("⚠️ 檔案格式不正確");
+      }
+    } catch (e) {
+      showToast("⚠️ 無法解析書櫃清單檔");
+    }
+  };
+  reader.readAsText(file);
+});
+
+function openBookModal() {
+  if (isReaderOnly) return;
+  document.getElementById("select-book-kind").value = currentBook.kind || "ebook";
+  document.getElementById("input-book-title").value = currentBook.title || "";
+  document.getElementById("input-book-subtitle").value = currentBook.subtitle || "";
+  document.getElementById("input-book-cloud-url").value = currentBook.cloudUrl || "";
+  document.getElementById("select-layout-mode").value = currentBook.layout || "spread";
+  document.getElementById("select-quality-preset").value = currentBook.qualityPreset || "hd";
+  document.getElementById("book-modal").classList.add("open");
+}
+document.getElementById("edit-book-btn").addEventListener("click", openBookModal);
+document.getElementById("guide-edit-title-btn").addEventListener("click", openBookModal);
+document.getElementById("close-book-modal").addEventListener("click", () => {
+  document.getElementById("book-modal").classList.remove("open");
+});
+document.getElementById("save-book-settings-btn").addEventListener("click", () => {
+  const kind = document.getElementById("select-book-kind").value;
+  const t = document.getElementById("input-book-title").value.trim();
+  const sub = document.getElementById("input-book-subtitle").value.trim();
+  const cUrl = document.getElementById("input-book-cloud-url").value.trim();
+  const lay = document.getElementById("select-layout-mode").value;
+  const qPreset = document.getElementById("select-quality-preset").value;
+  currentBook.kind = kind;
+  if (t) currentBook.title = t;
+  currentBook.subtitle = sub;
+  currentBook.cloudUrl = cUrl;
+  currentBook.layout = lay;
+  currentBook.qualityPreset = qPreset;
+  saveLibraryToLocal(true);
+  updateUI();
+  document.getElementById("book-modal").classList.remove("open");
+  showToast("✅ 已更新作品資訊與設定");
+});
+
+document.getElementById("sound-toggle-btn").addEventListener("click", (e) => {
+  soundEnabled = !soundEnabled;
+  e.currentTarget.classList.toggle("active-toggle", soundEnabled);
+  e.currentTarget.textContent = soundEnabled ? "🔊 翻頁紙張音效：開啟" : "🔇 翻頁紙張音效：關閉";
+});
+
+function openPageEditModal(idx) {
+  if (isReaderOnly) return;
+  editingPageIndex = idx;
+  const item = currentBook.pages[idx];
+  if (!item) return;
+  document.getElementById("input-page-label").value = item.label || "";
+  document.getElementById("input-page-title").value = item.title || "";
+  document.getElementById("page-edit-modal").classList.add("open");
+}
+document.getElementById("close-page-edit-modal").addEventListener("click", () => {
+  document.getElementById("page-edit-modal").classList.remove("open");
+});
+document.getElementById("save-page-edit-btn").addEventListener("click", () => {
+  if (editingPageIndex >= 0 && currentBook.pages[editingPageIndex]) {
+    const lbl = document.getElementById("input-page-label").value.trim();
+    const ttl = document.getElementById("input-page-title").value.trim();
+    if (lbl) currentBook.pages[editingPageIndex].label = lbl;
+    if (ttl) currentBook.pages[editingPageIndex].title = ttl;
+    saveLibraryToLocal(true);
+    updateUI();
+    showToast("✅ 已更新本頁資訊");
+  }
+  document.getElementById("page-edit-modal").classList.remove("open");
+});
+
+function openShelfModal() {
+  renderShelfList();
+  document.getElementById("shelf-modal").classList.add("open");
+}
+document.getElementById("shelf-btn").addEventListener("click", openShelfModal);
+document.getElementById("guide-open-shelf-btn").addEventListener("click", openShelfModal);
+document.getElementById("close-shelf-modal").addEventListener("click", () => {
+  document.getElementById("shelf-modal").classList.remove("open");
+});
+
+document.getElementById("new-ebook-btn").addEventListener("click", () => {
+  const newBook = createEmptyBook(`新電子書 #${library.length + 1}`, "", "ebook");
+  mergeBooksIntoLibrary([newBook]);
+  currentBook = newBook;
+  currentIndex = 0;
+  resetZoom(true);
+  saveLibraryToLocal(true);
+  updateUI();
+  renderShelfList();
+  document.getElementById("shelf-modal").classList.remove("open");
+  openBookModal();
+});
+
+document.getElementById("new-album-btn").addEventListener("click", () => {
+  const newAlbum = createEmptyBook(`新電子相簿 #${library.length + 1}`, "", "album");
+  mergeBooksIntoLibrary([newAlbum]);
+  currentBook = newAlbum;
+  currentIndex = 0;
+  resetZoom(true);
+  saveLibraryToLocal(true);
+  updateUI();
+  renderShelfList();
+  document.getElementById("shelf-modal").classList.remove("open");
+  openBookModal();
+});
+
+const cloudEntryModal = document.getElementById("cloud-entry-modal");
+document.getElementById("add-cloud-entry-btn").addEventListener("click", () => {
+  document.getElementById("ce-kind").value = "ebook";
+  document.getElementById("ce-title").value = "";
+  document.getElementById("ce-url").value = "";
+  document.getElementById("ce-subtitle").value = "";
+  cloudEntryModal.classList.add("open");
+});
+document.getElementById("close-cloud-entry-modal").addEventListener("click", () => {
+  cloudEntryModal.classList.remove("open");
+});
+document.getElementById("save-cloud-entry-btn").addEventListener("click", () => {
+  const kind = document.getElementById("ce-kind").value;
+  const title = document.getElementById("ce-title").value.trim();
+  const url = document.getElementById("ce-url").value.trim();
+  const sub = document.getElementById("ce-subtitle").value.trim();
+
+  if (!title || !url) {
+    showToast("⚠️ 請填寫作品名稱與雲端硬碟連結");
+    return;
+  }
+  const entry = createEmptyBook(title, sub, kind);
+  entry.cloudUrl = url;
+  mergeBooksIntoLibrary([entry]);
+  saveLibraryToLocal(true);
+  renderShelfList();
+  cloudEntryModal.classList.remove("open");
+  showToast(`☁️ 已將《${title}》加入書櫃！`);
+});
+
+document.getElementById("file-input").addEventListener("change", function () {
+  if (this.files && this.files.length > 0) handleBatchFiles(this.files);
+});
+document.getElementById("drawer-file-input").addEventListener("change", function () {
+  if (this.files && this.files.length > 0) handleBatchFiles(this.files);
+});
+
+document.getElementById("prev-btn").addEventListener("click", () => goToPage(currentIndex - 1, true));
+document.getElementById("next-btn").addEventListener("click", () => goToPage(currentIndex + 1, true));
+pageSlider.addEventListener("input", (e) => goToPage(parseInt(e.target.value, 10), false));
+resetZoomBtn.addEventListener("click", () => resetZoom(false));
+document.getElementById("rotate-current-btn").addEventListener("click", () => {
+  if (currentBook.pages.length > 0) rotatePage90(currentIndex);
+});
+
+document.getElementById("enhance-btn").addEventListener("click", (e) => {
+  enhanceEnabled = !enhanceEnabled;
+  document.body.classList.toggle("enhance-on", enhanceEnabled);
+  e.currentTarget.classList.toggle("active-toggle", enhanceEnabled);
+  showToast(enhanceEnabled ? "✨ 已開啟抗反光與文字清晰增強" : "🖼️ 已切換為原始影像色彩");
+});
+
+document.getElementById("flip-mode-btn").addEventListener("click", (e) => {
+  flip3DEnabled = !flip3DEnabled;
+  e.currentTarget.classList.toggle("active-toggle", flip3DEnabled);
+  e.currentTarget.textContent = flip3DEnabled ? "📕 3D翻書" : "📄 滑順切頁";
+  showToast(flip3DEnabled ? "📕 已開啟 3D 立體翻頁特效" : "📄 已切換為滑順無折疊切頁");
+});
+
+document.getElementById("kenburns-btn").addEventListener("click", () => {
+  if (kenBurnsTimer) stopKenBurns();
+  else startKenBurns();
+});
+
+document.getElementById("fullscreen-btn").addEventListener("click", () => {
+  document.body.classList.add("clean-mode");
+  document.getElementById("topbar").classList.add("hidden-bar");
+  document.getElementById("bottombar").classList.add("hidden-bar");
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+});
+
+document.getElementById("restore-ui-btn").addEventListener("click", () => {
+  document.body.classList.remove("clean-mode");
+  document.getElementById("topbar").classList.remove("hidden-bar");
+  document.getElementById("bottombar").classList.remove("hidden-bar");
+  if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+});
+
+document.getElementById("drawer-btn").addEventListener("click", () => {
+  document.getElementById("drawer").classList.toggle("open");
+});
+document.getElementById("close-drawer-btn").addEventListener("click", () => {
+  document.getElementById("drawer").classList.remove("open");
+});
+
+document.getElementById("clear-pages-btn").addEventListener("click", () => {
+  if (isReaderOnly) return;
+  stopKenBurns();
+  resetZoom(true);
+  currentBook.pages = [];
+  currentIndex = 0;
+  saveLibraryToLocal(true);
+  updateUI();
+  showToast("🗑️ 已清空本書所有頁面");
+});
+
+const dropMask = document.getElementById("drop-zone-mask");
+window.addEventListener("dragover", (e) => {
+  if (isReaderOnly) return;
+  e.preventDefault();
+  dropMask.classList.add("active");
+});
+dropMask.addEventListener("dragleave", () => dropMask.classList.remove("active"));
+window.addEventListener("drop", (e) => {
+  if (isReaderOnly) return;
+  e.preventDefault();
+  dropMask.classList.remove("active");
+  if (e.dataTransfer && e.dataTransfer.files) {
+    handleBatchFiles(e.dataTransfer.files);
+  }
+});
+
+window.addEventListener("keydown", (e) => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  if (e.key === "ArrowRight" || e.key === " ") {
+    e.preventDefault();
+    goToPage(currentIndex + 1, true);
+  } else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    goToPage(currentIndex - 1, true);
+  } else if (e.key === "Escape") {
+    if (zoomScale > 1.02) resetZoom(false);
+    else if (document.body.classList.contains("clean-mode")) {
+      document.getElementById("restore-ui-btn").click();
+    }
+  }
+});
+
+initApp();
+updateUI();
 </script>
 </body>
 </html>
