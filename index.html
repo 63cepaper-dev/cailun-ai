@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>蔡倫.AI｜現代版數位造紙工坊</title>
+    <title>蔡倫．AI 數位造紙工坊｜現代版教育程式典藏館</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
 
         body {
             background-color: var(--bg-paper);
-            background-image: 
+            background-image:
                 radial-gradient(rgba(184, 41, 47, 0.03) 1px, transparent 0),
                 radial-gradient(rgba(31, 28, 24, 0.03) 1px, transparent 0);
             background-size: 28px 28px;
@@ -37,38 +37,38 @@
             font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
             line-height: 1.6;
             min-height: 100vh;
-            padding-bottom: 48px;
+            padding-bottom: 56px;
         }
 
         /* 頂部懸浮工具列（避開手機注音鍵盤遮擋） */
         .top-bar {
             position: sticky;
             top: 0;
-            z-index: 100;
-            background: rgba(246, 241, 231, 0.94);
+            z-index: 120;
+            background: rgba(246, 241, 231, 0.96);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-paper);
-            padding: 12px 16px;
+            padding: 10px 14px;
         }
 
         .top-bar-inner {
-            max-width: 1024px;
+            max-width: 1080px;
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
             justify-content: space-between;
         }
 
         .search-box {
-            flex: 1 1 220px;
+            flex: 1 1 210px;
             display: flex;
             align-items: center;
             background: var(--bg-card);
             border: 1.5px solid var(--border-paper);
             border-radius: 999px;
-            padding: 6px 14px;
+            padding: 6px 12px;
             transition: border-color 0.2s;
         }
 
@@ -86,9 +86,23 @@
             margin-left: 6px;
         }
 
+        .clear-btn {
+            border: none;
+            background: transparent;
+            color: var(--ink-muted);
+            font-size: 14px;
+            cursor: pointer;
+            padding: 0 4px;
+            display: none;
+        }
+
+        .clear-btn.visible {
+            display: inline-block;
+        }
+
         .admin-controls {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             align-items: center;
             flex-wrap: wrap;
         }
@@ -97,15 +111,15 @@
             border: 1px solid var(--border-paper);
             background: var(--bg-card);
             color: var(--ink-dark);
-            padding: 7px 14px;
+            padding: 7px 12px;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.2s;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
         }
 
         .btn:hover {
@@ -124,10 +138,22 @@
             border-color: var(--seal-red-dark);
         }
 
+        .btn-ghost {
+            background: transparent;
+        }
+
+        .edit-only {
+            display: none;
+        }
+
+        body.admin-unlocked .edit-only {
+            display: inline-flex;
+        }
+
         /* 主視覺卷首 */
         .hero {
-            max-width: 1024px;
-            margin: 28px auto 20px;
+            max-width: 1080px;
+            margin: 24px auto 16px;
             padding: 0 16px;
             text-align: center;
         }
@@ -137,7 +163,7 @@
             align-items: center;
             justify-content: center;
             gap: 14px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .seal-stamp {
@@ -145,42 +171,55 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            width: 54px;
-            height: 54px;
+            width: 56px;
+            height: 56px;
             background: var(--seal-red);
             color: #fffdf9;
             font-family: 'Noto Serif TC', serif;
             font-weight: 900;
             font-size: 17px;
-            line-height: 1.1;
-            border-radius: 6px;
+            line-height: 1.12;
+            border-radius: 7px;
             border: 2px solid #fffdf9;
             box-shadow: 0 0 0 2px var(--seal-red), 0 6px 14px rgba(184, 41, 47, 0.25);
             letter-spacing: 1px;
             user-select: none;
             transform: rotate(-3deg);
+            flex-shrink: 0;
         }
 
         .hero h1 {
             font-family: 'Noto Serif TC', serif;
-            font-size: clamp(28px, 5vw, 42px);
+            font-size: clamp(26px, 5vw, 40px);
             font-weight: 900;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             color: var(--ink-dark);
+            text-align: left;
         }
 
         .hero p.subtitle {
             font-family: 'Noto Serif TC', serif;
             color: var(--ink-muted);
-            font-size: 16px;
-            letter-spacing: 1.5px;
+            font-size: 15px;
+            letter-spacing: 1.2px;
             margin-top: 4px;
+        }
+
+        .status-strip {
+            max-width: 1080px;
+            margin: 0 auto 14px;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--ink-muted);
         }
 
         /* 分類標籤列 */
         .filter-tabs {
-            max-width: 1024px;
-            margin: 0 auto 22px;
+            max-width: 1080px;
+            margin: 0 auto 20px;
             padding: 0 16px;
             display: flex;
             gap: 8px;
@@ -193,7 +232,7 @@
         }
 
         .tab-btn {
-            padding: 7px 16px;
+            padding: 7px 15px;
             border-radius: 999px;
             border: 1px solid var(--border-paper);
             background: var(--bg-card);
@@ -213,11 +252,11 @@
 
         /* 作品展示網格 */
         .grid {
-            max-width: 1024px;
+            max-width: 1080px;
             margin: 0 auto;
             padding: 0 16px;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
             gap: 18px;
         }
 
@@ -231,7 +270,6 @@
             flex-direction: column;
             justify-content: space-between;
             transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-            position: relative;
         }
 
         .card:hover {
@@ -243,7 +281,7 @@
         .card-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
             gap: 10px;
             margin-bottom: 10px;
         }
@@ -266,7 +304,7 @@
 
         .card-title {
             font-family: 'Noto Serif TC', serif;
-            font-size: 20px;
+            font-size: 19.5px;
             font-weight: 700;
             color: var(--ink-dark);
             margin-bottom: 8px;
@@ -281,7 +319,7 @@
 
         .card-actions {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             align-items: center;
         }
 
@@ -291,24 +329,16 @@
             text-decoration: none;
             background: var(--ink-dark);
             color: #fffdf9;
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-radius: 9px;
             font-size: 14px;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             transition: background 0.2s;
         }
 
         .launch-btn:hover {
             background: var(--seal-red);
-        }
-
-        .edit-only {
-            display: none;
-        }
-
-        body.admin-unlocked .edit-only {
-            display: inline-flex;
         }
 
         /* 彈窗樣式 */
@@ -334,7 +364,7 @@
             border: 1px solid var(--border-paper);
             border-radius: 16px;
             width: 100%;
-            max-width: 460px;
+            max-width: 480px;
             padding: 22px;
             box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
         }
@@ -383,10 +413,11 @@
             justify-content: flex-end;
             gap: 8px;
             margin-top: 16px;
+            flex-wrap: wrap;
         }
 
         .footer-note {
-            max-width: 1024px;
+            max-width: 1080px;
             margin: 40px auto 0;
             padding: 18px 16px 0;
             border-top: 1px dashed var(--border-paper);
@@ -404,13 +435,16 @@
             <div class="search-box">
                 <span>🔍</span>
                 <input type="text" id="searchInput" placeholder="搜尋程式名稱、科目或關鍵字...">
+                <button type="button" class="clear-btn" id="clearSearchBtn" title="清除搜尋">✕</button>
             </div>
             <div class="admin-controls">
-                <button class="btn edit-only" id="addAppBtn">＋ 新增作品</button>
-                <button class="btn edit-only" id="exportBtn">⬇ 匯出備份</button>
-                <button class="btn edit-only" id="importBtn">⬆ 匯入還原</button>
+                <button type="button" class="btn edit-only" id="addAppBtn">＋ 新增作品</button>
+                <button type="button" class="btn edit-only" id="changePassBtn">🔑 修改密碼</button>
+                <button type="button" class="btn edit-only" id="exportBtn">⬇ 匯出備份</button>
+                <button type="button" class="btn edit-only" id="importBtn">⬆ 匯入還原</button>
+                <button type="button" class="btn edit-only btn-ghost" id="resetDefaultBtn">↺ 恢復預設</button>
                 <input type="file" id="importFile" accept=".json" style="display:none;">
-                <button class="btn btn-seal" id="lockToggleBtn">🔐 工坊管理</button>
+                <button type="button" class="btn btn-seal" id="lockToggleBtn">🔐 工坊管理</button>
             </div>
         </div>
     </header>
@@ -427,20 +461,26 @@
         <p class="subtitle">古法造紙精神 × 現代 AI 教育程式典藏館</p>
     </section>
 
+    <!-- 典藏統計與狀態列 -->
+    <div class="status-strip">
+        <span id="countLabel">共收錄 0 項作品</span>
+        <span id="modeBadge">瀏覽模式</span>
+    </div>
+
     <!-- 分類篩選 -->
     <nav class="filter-tabs" id="categoryTabs">
-        <button class="tab-btn active" data-cat="all">全部典藏</button>
-        <button class="tab-btn" data-cat="math">數學互動</button>
-        <button class="tab-btn" data-cat="lang">語文與雙語</button>
-        <button class="tab-btn" data-cat="media">影音與電子書</button>
-        <button class="tab-btn" data-cat="class">班級經營</button>
+        <button type="button" class="tab-btn active" data-cat="all">全部典藏</button>
+        <button type="button" class="tab-btn" data-cat="math">數學互動</button>
+        <button type="button" class="tab-btn" data-cat="lang">語文與雙語</button>
+        <button type="button" class="tab-btn" data-cat="media">影音與電子書</button>
+        <button type="button" class="tab-btn" data-cat="class">班級經營</button>
     </nav>
 
     <!-- 作品卡片牆 -->
     <main class="grid" id="appGrid"></main>
 
     <footer class="footer-note">
-        蔡倫．AI 數位造紙工坊 ｜ 專為教學與創意打造的單檔網頁程式入口
+        蔡倫．AI 數位造紙工坊 ｜ 支援本機儲存、JSON 備份還原與自訂排序管理
     </footer>
 
     <!-- 通行碼驗證彈窗 -->
@@ -452,8 +492,23 @@
                 <input type="password" id="passInput" placeholder="輸入通行碼...">
             </div>
             <div class="modal-footer">
-                <button class="btn" onclick="closeModal('passModal')">取消</button>
-                <button class="btn btn-seal" id="confirmPassBtn">解鎖管理</button>
+                <button type="button" class="btn" onclick="closeModal('passModal')">取消</button>
+                <button type="button" class="btn btn-seal" id="confirmPassBtn">解鎖管理</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 修改通行碼彈窗 -->
+    <div class="modal-backdrop" id="changePassModal">
+        <div class="modal">
+            <h3>🔑 修改管理通行碼</h3>
+            <div class="form-group">
+                <label>設定新的通行碼（至少 4 字元）</label>
+                <input type="password" id="newPassInput" placeholder="輸入新通行碼...">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" onclick="closeModal('changePassModal')">取消</button>
+                <button type="button" class="btn btn-seal" id="savePassBtn">更新通行碼</button>
             </div>
         </div>
     </div>
@@ -489,17 +544,24 @@
                 <textarea id="itemDesc" rows="3" placeholder="簡述程式特色與適用年級..."></textarea>
             </div>
             <div class="modal-footer">
-                <button class="btn" onclick="closeModal('itemModal')">取消</button>
-                <button class="btn btn-seal" id="saveItemBtn">儲存典藏</button>
+                <button type="button" class="btn" onclick="closeModal('itemModal')">取消</button>
+                <button type="button" class="btn btn-seal" id="saveItemBtn">儲存典藏</button>
             </div>
         </div>
     </div>
 
     <script>
-        const STORAGE_KEY = 'cailun_ai_portal_apps_v1';
-        const PASS_KEY = 'cailun_ai_portal_pass_v1';
+        const STORAGE_KEY = 'cailun_ai_portal_apps_v2';
+        const PASS_KEY = 'cailun_ai_portal_pass_v2';
 
         const defaultApps = [
+            {
+                title: '三角形、四邊形俄羅斯方塊遊戲',
+                category: 'math',
+                icon: '📐',
+                url: 'https://63cepaper-dev.github.io/cailun-ai/',
+                desc: '結合幾何圖形辨識與經典方塊消除玩法，讓學生在操作中熟練三角形與四邊形特徵。'
+            },
             {
                 title: '3D 互動電子書與電子相簿工作站',
                 category: 'media',
@@ -512,21 +574,14 @@
                 category: 'media',
                 icon: '🎬',
                 url: 'https://63cepaper-dev.github.io/mv-studio/',
-                desc: '批次匯入照片與音樂、自動對時字幕與動態運鏡，一鍵輸出高畫質紀念 MV。'
-            },
-            {
-                title: '三角形、四邊形俄羅斯方塊遊戲',
-                category: 'math',
-                icon: '📐',
-                url: 'https://63cepaper-dev.github.io/cailun-ai/',
-                desc: '結合幾何圖形辨識與經典方塊消除玩法，讓學生在遊戲中熟練圖形性質。'
+                desc: '批次匯入照片與音樂、字幕對時與動態運鏡，支援輸出高畫質紀念影片。'
             },
             {
                 title: '雙語功課表製作',
                 category: 'lang',
                 icon: '🗓️',
                 url: 'https://63cepaper-dev.github.io/ymps-class-schedule/',
-                desc: '快速編排中英對照班級課表，支援清晰排版與列印張貼。'
+                desc: '快速編排中英對照班級課表，方便班級投影與列印張貼。'
             },
             {
                 title: '班級成績與學習分析儀',
@@ -537,12 +592,25 @@
             }
         ];
 
-        let apps = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultApps;
+        function loadApps() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : null;
+                return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...defaultApps];
+            } catch {
+                return [...defaultApps];
+            }
+        }
+
+        let apps = loadApps();
         let currentCat = 'all';
         let isAdmin = false;
 
         const gridEl = document.getElementById('appGrid');
         const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const countLabel = document.getElementById('countLabel');
+        const modeBadge = document.getElementById('modeBadge');
 
         const catNames = {
             math: '數學互動',
@@ -555,41 +623,53 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
         }
 
+        function updateStatus(visibleCount) {
+            countLabel.textContent = `顯示 ${visibleCount} / 共 ${apps.length} 項典藏`;
+            modeBadge.textContent = isAdmin ? '🔓 工坊管理模式（可新增、排序與備份）' : '瀏覽模式';
+        }
+
         function renderApps() {
             const kw = searchInput.value.trim().toLowerCase();
+            clearSearchBtn.classList.toggle('visible', kw.length > 0);
             gridEl.innerHTML = '';
 
-            const filtered = apps.map((item, idx) => ({ ...item, originalIndex: idx }))
+            const filtered = apps
+                .map((item, idx) => ({ ...item, originalIndex: idx }))
                 .filter(item => {
                     const matchCat = currentCat === 'all' || item.category === currentCat;
                     const matchKw = !kw ||
-                        item.title.toLowerCase().includes(kw) ||
-                        item.desc.toLowerCase().includes(kw) ||
+                        (item.title || '').toLowerCase().includes(kw) ||
+                        (item.desc || '').toLowerCase().includes(kw) ||
                         (catNames[item.category] || '').includes(kw);
                     return matchCat && matchKw;
                 });
 
+            updateStatus(filtered.length);
+
             if (filtered.length === 0) {
-                gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#5c5346;">尚無符合條件的典藏作品</div>';
+                gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:42px 16px;color:#5c5346;">查無符合條件的典藏作品，可切換分類或清除搜尋關鍵字。</div>';
                 return;
             }
 
             filtered.forEach(item => {
+                const idx = item.originalIndex;
                 const card = document.createElement('article');
                 card.className = 'card';
                 card.innerHTML = `
                     <div>
                         <div class="card-header">
                             <span class="card-tag">${catNames[item.category] || '精選工具'}</span>
-                            <span class="card-icon">${item.icon || '📜'}</span>
+                            <span class="card-icon">${escapeHtml(item.icon || '📜')}</span>
                         </div>
                         <h2 class="card-title">${escapeHtml(item.title)}</h2>
                         <p class="card-desc">${escapeHtml(item.desc)}</p>
                     </div>
                     <div class="card-actions">
-                        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="launch-btn">開啟工坊作品 ↗</a>
-                        <button class="btn edit-only" onclick="openEditModal(${item.originalIndex})" title="編輯">✏️</button>
-                        <button class="btn edit-only" onclick="deleteApp(${item.originalIndex})" title="刪除">🗑️</button>
+                        <a href="${escapeSafeUrl(item.url)}" target="_blank" rel="noopener noreferrer" class="launch-btn">開啟作品 ↗</a>
+                        <button type="button" class="btn edit-only" onclick="moveApp(${idx}, -1)" title="上移" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                        <button type="button" class="btn edit-only" onclick="moveApp(${idx}, 1)" title="下移" ${idx === apps.length - 1 ? 'disabled' : ''}>↓</button>
+                        <button type="button" class="btn edit-only" onclick="openEditModal(${idx})" title="編輯">✏️</button>
+                        <button type="button" class="btn edit-only" onclick="deleteApp(${idx})" title="刪除">🗑️</button>
                     </div>
                 `;
                 gridEl.appendChild(card);
@@ -604,16 +684,30 @@
                 .replace(/"/g, '&quot;');
         }
 
+        function escapeSafeUrl(url) {
+            const trimmed = String(url || '').trim();
+            if (/^https?:\/\//i.test(trimmed)) {
+                return escapeHtml(trimmed);
+            }
+            return '#';
+        }
+
         // 分類切換
         document.getElementById('categoryTabs').addEventListener('click', (e) => {
-            if (!e.target.classList.contains('tab-btn')) return;
+            const btn = e.target.closest('.tab-btn');
+            if (!btn) return;
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            e.target.classList.add('active');
-            currentCat = e.target.dataset.cat;
+            btn.classList.add('active');
+            currentCat = btn.dataset.cat;
             renderApps();
         });
 
         searchInput.addEventListener('input', renderApps);
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            renderApps();
+            searchInput.focus();
+        });
 
         // 管理鎖定/解鎖
         const lockToggleBtn = document.getElementById('lockToggleBtn');
@@ -622,6 +716,7 @@
                 isAdmin = false;
                 document.body.classList.remove('admin-unlocked');
                 lockToggleBtn.textContent = '🔐 工坊管理';
+                renderApps();
             } else {
                 document.getElementById('passInput').value = '';
                 openModal('passModal');
@@ -637,10 +732,46 @@
                 document.body.classList.add('admin-unlocked');
                 lockToggleBtn.textContent = '🔓 鎖定管理';
                 closeModal('passModal');
+                renderApps();
             } else {
                 alert('通行碼錯誤，請重新輸入！');
             }
         });
+
+        document.getElementById('passInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('confirmPassBtn').click();
+            }
+        });
+
+        // 修改密碼
+        document.getElementById('changePassBtn').addEventListener('click', () => {
+            document.getElementById('newPassInput').value = '';
+            openModal('changePassModal');
+            setTimeout(() => document.getElementById('newPassInput').focus(), 100);
+        });
+
+        document.getElementById('savePassBtn').addEventListener('click', () => {
+            const nextPass = document.getElementById('newPassInput').value.trim();
+            if (nextPass.length < 4) {
+                alert('新通行碼至少需要 4 個字元！');
+                return;
+            }
+            localStorage.setItem(PASS_KEY, nextPass);
+            closeModal('changePassModal');
+            alert('管理通行碼已更新！');
+        });
+
+        // 排序移動
+        window.moveApp = function(idx, delta) {
+            const targetIdx = idx + delta;
+            if (targetIdx < 0 || targetIdx >= apps.length) return;
+            const temp = apps[idx];
+            apps[idx] = apps[targetIdx];
+            apps[targetIdx] = temp;
+            saveApps();
+            renderApps();
+        };
 
         // 新增與編輯
         document.getElementById('addAppBtn').addEventListener('click', () => {
@@ -697,13 +828,28 @@
             renderApps();
         };
 
+        // 恢復預設清單
+        document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+            if (!confirm('確定要恢復為預設的 5 項典藏清單嗎？（目前自訂修改將被覆蓋）')) return;
+            apps = [...defaultApps];
+            saveApps();
+            renderApps();
+        });
+
         // JSON 匯出與匯入備份
         document.getElementById('exportBtn').addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify(apps, null, 2)], { type: 'application/json' });
+            const payload = {
+                brand: '蔡倫．AI 數位造紙工坊',
+                exportedAt: new Date().toISOString(),
+                items: apps
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'cailun_ai_portal_backup.json';
+            a.href = url;
+            a.download = 'cailun_ai_final_backup.json';
             a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         });
 
         document.getElementById('importBtn').addEventListener('click', () => {
@@ -716,14 +862,15 @@
             const reader = new FileReader();
             reader.onload = (ev) => {
                 try {
-                    const data = JSON.parse(ev.target.result);
-                    if (Array.isArray(data)) {
-                        apps = data;
+                    const parsed = JSON.parse(ev.target.result);
+                    const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
+                    if (list && list.length > 0) {
+                        apps = list;
                         saveApps();
                         renderApps();
                         alert('典藏清單匯入成功！');
                     } else {
-                        alert('JSON 格式不符');
+                        alert('JSON 格式不符，請確認包含有效的典藏項目。');
                     }
                 } catch {
                     alert('無法讀取 JSON 檔案');
