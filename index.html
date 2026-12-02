@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
+<html lang="zh-Hant"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>蔡倫AI - 現代版蔡倫・AI 數位造紙工坊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&amp;family=Noto+Serif+TC:wght@700;900&amp;display=swap" rel="stylesheet">
 <style>
   :root {
     --paper-bg: #f6f1e7;
@@ -941,13 +940,72 @@
         <span class="search-icon">🔍</span>
         <input type="text" id="search-input" placeholder="搜尋程式名稱、教學功能簡介">
       </div>
-      <div class="stats-pill" id="stats-pill">共收錄 7 件數位紙卷</div>
+      <div class="stats-pill" id="stats-pill">篩選顯示 2 / 共 9 件數位紙卷</div>
     </div>
-    <div class="category-tabs" id="category-tabs"></div>
+    <div class="category-tabs" id="category-tabs"><button class="tab-btn">
+      <span>📜 全部卷軸</span>
+      <span class="tab-count">9</span>
+    </button><button class="tab-btn active">
+      <span>📖 互動電子書與閱讀</span>
+      <span class="tab-count">2</span>
+    </button><button class="tab-btn">
+      <span>🎬 影音動畫與音樂</span>
+      <span class="tab-count">1</span>
+    </button><button class="tab-btn">
+      <span>🎮 課堂遊戲與班級經營</span>
+      <span class="tab-count">4</span>
+    </button><button class="tab-btn">
+      <span>🛠️ 教學工具與效率助手</span>
+      <span class="tab-count">2</span>
+    </button></div>
   </section>
 
   <main class="main-grid-wrap">
-    <div class="apps-grid" id="apps-grid"></div>
+    <div class="apps-grid" id="apps-grid"><article class="app-card">
+      <div class="card-roller-top"></div>
+      <svg class="card-watermark" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+        <path d="M52 8v48h-3V8h3zm-1 14c-10-4-19 1-25 8 9 1 18-2 25-8zm0 16c-9-3-17 1-22 7 8 1 16-2 22-7z"></path>
+      </svg>
+      <div class="card-inner">
+        <div class="card-top">
+          <div class="card-header-row">
+            <span class="cat-seal">📖 互動電子書與閱讀</span>
+            <span class="scroll-no">卷之1</span>
+          </div>
+          <h2 class="app-title">一起玩中學-3上期末複習</h2>
+          <p class="app-desc">國語數學社會複習</p>
+          <div class="tag-list"><span class="tag-chip">#AI 協作</span></div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://63cepaper-dev.github.io/play-to-learn-312/" target="_blank" rel="noopener noreferrer">🚀 開啟程式</a>
+          <button class="btn" data-act="copy">🔗 複製連結</button>
+          <button class="btn" data-act="qr">📱 QR Code</button>
+        </div>
+      </div>
+      <div class="card-roller-bottom"></div>
+    </article><article class="app-card">
+      <div class="card-roller-top"></div>
+      <svg class="card-watermark" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+        <path d="M52 8v48h-3V8h3zm-1 14c-10-4-19 1-25 8 9 1 18-2 25-8zm0 16c-9-3-17 1-22 7 8 1 16-2 22-7z"></path>
+      </svg>
+      <div class="card-inner">
+        <div class="card-top">
+          <div class="card-header-row">
+            <span class="cat-seal">📖 互動電子書與閱讀</span>
+            <span class="scroll-no">卷之2</span>
+          </div>
+          <h2 class="app-title">3D 互動電子書拍照製作工作站</h2>
+          <p class="app-desc">手機拍照或匯入書頁照片即成 3D 翻頁電子書，內建保畫質智慧瘦身、抗反光增強、點擊局部放大，支援匯出純閱讀版或完整工作站單一離線 HTML。</p>
+          <div class="tag-list"><span class="tag-chip">#單檔 HTML</span><span class="tag-chip">#離線可用</span><span class="tag-chip">#手機適配</span><span class="tag-chip">#AI 協作</span></div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://63cepaper-dev.github.io/E-book/" target="_blank" rel="noopener noreferrer">🚀 開啟程式</a>
+          <button class="btn" data-act="copy">🔗 複製連結</button>
+          <button class="btn" data-act="qr">📱 QR Code</button>
+        </div>
+      </div>
+      <div class="card-roller-bottom"></div>
+    </article></div>
   </main>
 
   <footer>
@@ -1014,7 +1072,7 @@
         <input type="hidden" id="edit-index" value="-1">
         <div class="form-group">
           <label for="f-title">程式作品名稱 *</label>
-          <input type="text" id="f-title" required placeholder="例如：3D 互動電子書拍照製作工作站">
+          <input type="text" id="f-title" required="" placeholder="例如：3D 互動電子書拍照製作工作站">
         </div>
         <div class="form-group">
           <label for="f-category">所屬分類 *</label>
@@ -1027,7 +1085,7 @@
         </div>
         <div class="form-group">
           <label for="f-url">程式網址 (GitHub Pages URL) *</label>
-          <input type="url" id="f-url" required placeholder="https://...">
+          <input type="url" id="f-url" required="" placeholder="https://...">
         </div>
         <div class="form-group">
           <label for="f-tags">特色標籤（以逗號分隔）</label>
@@ -1035,7 +1093,7 @@
         </div>
         <div class="form-group full">
           <label for="f-desc">作品簡介與教學特色 *</label>
-          <textarea id="f-desc" rows="2" required placeholder="簡要說明這個程式能解決什麼教學或生活需求..."></textarea>
+          <textarea id="f-desc" rows="2" required="" placeholder="簡要說明這個程式能解決什麼教學或生活需求..."></textarea>
         </div>
         <div class="form-group full" style="flex-direction:row;justify-content:flex-end;gap:8px;">
           <button type="button" class="btn btn-sm" id="cancel-edit-btn" style="display:none;">取消編輯</button>
@@ -1047,15 +1105,132 @@
         <div class="sans" style="font-size:13.5px;font-weight:700;margin-bottom:8px;color:var(--ink-main);">
           📜 目前已收錄數位紙卷清單（可調整順序、編輯或移除）
         </div>
-        <div class="manage-list" id="manage-list"></div>
+        <div class="manage-list" id="manage-list"><div class="manage-item">
+      <div class="manage-item-info">
+        <strong>1. 一起玩中學-3上期末複習</strong>
+        <span>📖 互動電子書與閱讀 ｜ https://63cepaper-dev.github.io/play-to-learn-312/</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" data-act="up" title="上移">▲</button>
+        <button type="button" class="btn btn-sm" data-act="down" title="下移">▼</button>
+        <button type="button" class="btn btn-sm" data-act="edit">✏️ 編輯</button>
+        <button type="button" class="btn btn-sm" style="color:var(--cinnabar);" data-act="del">🗑️</button>
+      </div>
+    </div><div class="manage-item">
+      <div class="manage-item-info">
+        <strong>2. 數學24大挑戰</strong>
+        <span>🎮 課堂遊戲與班級經營 ｜ https://63cepaper-dev.github.io/math24/</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" data-act="up" title="上移">▲</button>
+        <button type="button" class="btn btn-sm" data-act="down" title="下移">▼</button>
+        <button type="button" class="btn btn-sm" data-act="edit">✏️ 編輯</button>
+        <button type="button" class="btn btn-sm" style="color:var(--cinnabar);" data-act="del">🗑️</button>
+      </div>
+    </div><div class="manage-item">
+      <div class="manage-item-info">
+        <strong>3. 翰林3上7-12國字注音找新家</strong>
+        <span>🎮 課堂遊戲與班級經營 ｜ https://63cepaper-dev.github.io/-/?room=TW_G3_CRAB&amp;openExternalBrowser=1</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" data-act="up" title="上移">▲</button>
+        <button type="button" class="btn btn-sm" data-act="down" title="下移">▼</button>
+        <button type="button" class="btn btn-sm" data-act="edit">✏️ 編輯</button>
+        <button type="button" class="btn btn-sm" style="color:var(--cinnabar);" data-act="del">🗑️</button>
+      </div>
+    </div><div class="manage-item">
+      <div class="manage-item-info">
+        <strong>4. 三角形、四邊形俄羅斯方塊遊戲</strong>
+        <span>🎮 課堂遊戲與班級經營 ｜ https://63cepaper-dev.github.io/Tetris/</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" data-act="up" title="上移">▲</button>
+        <button type="button" class="btn btn-sm" data-act="down" title="下移">▼</button>
+        <button type="button" class="btn btn-sm" data-act="edit">✏️ 編輯</button>
+        <button type="button" class="btn btn-sm" style="color:var(--cinnabar);" data-act="del">🗑️</button>
+      </div>
+    </div><div class="manage-item">
+      <div class="manage-item-info">
+        <strong>5. 雙語功課表製作小幫手</strong>
+        <span>🛠️ 教學工具與效率助手 ｜ https://63cepaper-dev.github.io/ymps-class-schedule/</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" data-act="up" title="上移">▲</button>
+        <button type="button" class="btn btn-sm" data-act="down" title="下移">▼</button>
+        <button type="button" class="btn btn-sm" data-act="edit">✏️ 編輯</button>
+        <button type="button" class="btn btn-sm" style="color:var(--cinnabar);" data-act="del">🗑️</button>
+      </div>
+    </div><div class="manage-item">
+      <div class="manage-item-info">
+        <strong>6. 班級大屏獎勵按時交功課互動程式</strong>
+        <span>🎮 課堂遊戲與班級經營 ｜ https://63cepaper-dev.github.io/hermit-crab/</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" data-act="up" title="上移">▲</button>
+        <button type="button" class="btn btn-sm" data-act="down" title="下移">▼</button>
+        <button type="button" class="btn btn-sm" data-act="edit">✏️ 編輯</button>
+        <button type="button" class="btn btn-sm" style="color:var(--cinnabar);" data-act="del">🗑️</button>
+      </div>
+    </div><div class="manage-item">
+      <div class="manage-item-info">
+        <strong>7. MV合成工作室</strong>
+        <span>🎬 影音動畫與音樂 ｜ https://63cepaper-dev.github.io/ymps-mv/</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" data-act="up" title="上移">▲</button>
+        <button type="button" class="btn btn-sm" data-act="down" title="下移">▼</button>
+        <button type="button" class="btn btn-sm" data-act="edit">✏️ 編輯</button>
+        <button type="button" class="btn btn-sm" style="color:var(--cinnabar);" data-act="del">🗑️</button>
+      </div>
+    </div><div class="manage-item">
+      <div class="manage-item-info">
+        <strong>8. 評量結果分析表</strong>
+        <span>🛠️ 教學工具與效率助手 ｜ https://63cepaper-dev.github.io/ymps-grade-analyzer/</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" data-act="up" title="上移">▲</button>
+        <button type="button" class="btn btn-sm" data-act="down" title="下移">▼</button>
+        <button type="button" class="btn btn-sm" data-act="edit">✏️ 編輯</button>
+        <button type="button" class="btn btn-sm" style="color:var(--cinnabar);" data-act="del">🗑️</button>
+      </div>
+    </div><div class="manage-item">
+      <div class="manage-item-info">
+        <strong>9. 3D 互動電子書拍照製作工作站</strong>
+        <span>📖 互動電子書與閱讀 ｜ https://63cepaper-dev.github.io/E-book/</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" data-act="up" title="上移">▲</button>
+        <button type="button" class="btn btn-sm" data-act="down" title="下移">▼</button>
+        <button type="button" class="btn btn-sm" data-act="edit">✏️ 編輯</button>
+        <button type="button" class="btn btn-sm" style="color:var(--cinnabar);" data-act="del">🗑️</button>
+      </div>
+    </div></div>
       </div>
     </div>
   </div>
 
-  <div id="toast"></div>
+  <div id="toast" class="">🎉 已新增《一起玩中學-3上期末複習》，請記得匯出並上傳 GitHub 同步！</div>
 
 <script>
 const APPS_DATA = [
+  {
+    "title": "一起玩中學-3上期末複習",
+    "category": "互動電子書與閱讀",
+    "url": "https://63cepaper-dev.github.io/play-to-learn-312/",
+    "tags": [
+      "AI 協作"
+    ],
+    "desc": "國語數學社會複習"
+  },
+  {
+    "title": "數學24大挑戰",
+    "category": "課堂遊戲與班級經營",
+    "url": "https://63cepaper-dev.github.io/math24/",
+    "tags": [
+      "AI 協作"
+    ],
+    "desc": "任意四個兩位數以內的數字，應用加減乘除得出24，即可過關。"
+  },
   {
     "title": "翰林3上7-12國字注音找新家",
     "category": "課堂遊戲與班級經營",
@@ -1803,5 +1978,6 @@ function refreshAll() {
 loadApps();
 refreshAll();
 </script>
-</body>
-</html>
+
+
+</body></html>
