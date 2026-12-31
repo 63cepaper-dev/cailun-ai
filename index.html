@@ -658,6 +658,38 @@
     color: var(--ink-main);
     line-height: 1.55;
   }
+  .sync-notice .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+    max-width: 100%;
+  }
+  .gh-config-box {
+    background: #fffdf9;
+    border: 1px solid #d5c5ab;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gh-config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 90px;
+    gap: 8px;
+  }
+  .gh-status {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    min-height: 18px;
+  }
+  .gh-status.ok { color: var(--bamboo-dark); }
+  .gh-status.err { color: var(--cinnabar); }
+  .gh-status.info { color: var(--ink-sub); }
+  @media (max-width: 640px) {
+    .gh-config-grid { grid-template-columns: 1fr 1fr; }
+  }
   .editor-form {
     background: var(--paper-bg);
     border: 1px solid var(--paper-edge);
@@ -940,11 +972,11 @@
         <span class="search-icon">🔍</span>
         <input type="text" id="search-input" placeholder="搜尋程式名稱、教學功能簡介">
       </div>
-      <div class="stats-pill" id="stats-pill">共收錄 12 件數位紙卷</div>
+      <div class="stats-pill" id="stats-pill">共收錄 13 件數位紙卷</div>
     </div>
     <div class="category-tabs" id="category-tabs"><button class="tab-btn active">
       <span>📜 全部卷軸</span>
-      <span class="tab-count">12</span>
+      <span class="tab-count">13</span>
     </button><button class="tab-btn">
       <span>📖 互動電子書與閱讀</span>
       <span class="tab-count">4</span>
@@ -956,7 +988,7 @@
       <span class="tab-count">5</span>
     </button><button class="tab-btn">
       <span>🛠️ 教學工具與效率助手</span>
-      <span class="tab-count">2</span>
+      <span class="tab-count">3</span>
     </button></div>
   </section>
 
@@ -969,8 +1001,37 @@
       <div class="card-inner">
         <div class="card-top">
           <div class="card-header-row">
-            <span class="cat-seal">📖 互動電子書與閱讀</span>
+            <span class="cat-seal">🛠️ 教學工具與效率助手</span>
             <span class="scroll-no">卷之1</span>
+          </div>
+          <h2 class="app-title">水啦！期末評語工坊</h2>
+          <p class="app-desc">《水啦！期末評語工坊》 是一款專為國小三、四年級（兩年四學期）設計的互動式期末評語網頁系統，結合「學生品格自評」、「日本動漫角色特質」與「班詩期許」，協助導師高效率產出兼具溫度、鼓勵與建設性的個人化評語。
+核心特色
+ * 兩年四學期階梯式語境：內建三上、三下、四上、四下四個學期切換，依不同成長階段自動調整開頭與祝福語氣，後台並自動顯示過往學期紀錄，避免連續四學期評語重複。
+ * 九大品格與態度自評指標：涵蓋「學習態度、服務工作敬業精神、整潔工作敬業精神」三大核心，以及「愛整潔、守秩序、有禮貌、勤學習、敬愛人、做環保」六大日常行為指標，並支援老師於後台點擊微調與補充個人觀察。
+ * 零爭議日本動漫與寶可夢多選：精選國小三年級喜愛的零爭議日本動漫與寶可夢角色（男女生各 5 個），角色與欣賞特質皆支援複選、自行輸入多個及隨時刪除，讓孩子自然說出心中的學習榜樣。
+ * 班詩期許自動融入與 200 字精準控管：依學生性別自動將男生「喬柏威彥與聰睿」與女生「蘭芷婷潔又新穎」的班詩意涵融入評語，嚴格控制在 200 字以內，並提供一鍵「換個寫法」確保全班句型多元不雷同。
+ * 學生保密送出，保留期末驚喜：學生填完送出後僅顯示感謝完成畫面，完全看不到生成的評語；老師後台設有密碼保護（預設 306，可自訂），並提供 QR Code 與專屬學生連結，全班 28 位學生可同時以平板填寫、透過雲端免帳號自動同步回後台。
+ * 依座號自動彙整，手機電腦皆可直接下載：後台自動按座號 1→28 排序，提供校務系統用 CSV（Excel 直開）、純文字檔（.txt）、一鍵複製逐行純評語（方便整欄貼上），以及 4 學期完整 JSON 備份還原。</p>
+          <div class="tag-list"><span class="tag-chip">#AI 協作</span></div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://63cepaper-dev.github.io/shuila-comments/" target="_blank" rel="noopener noreferrer">🚀 開啟程式</a>
+          <button class="btn" data-act="copy">🔗 複製連結</button>
+          <button class="btn" data-act="qr">📱 QR Code</button>
+        </div>
+      </div>
+      <div class="card-roller-bottom"></div>
+    </article><article class="app-card">
+      <div class="card-roller-top"></div>
+      <svg class="card-watermark" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+        <path d="M52 8v48h-3V8h3zm-1 14c-10-4-19 1-25 8 9 1 18-2 25-8zm0 16c-9-3-17 1-22 7 8 1 16-2 22-7z"></path>
+      </svg>
+      <div class="card-inner">
+        <div class="card-top">
+          <div class="card-header-row">
+            <span class="cat-seal">📖 互動電子書與閱讀</span>
+            <span class="scroll-no">卷之2</span>
           </div>
           <h2 class="app-title">墨羽行-互動電子漫畫</h2>
           <p class="app-desc">創作《墨羽行》的提示詞（2026 年 12 月 6 日）完整內容如下：
@@ -995,7 +1056,7 @@
         <div class="card-top">
           <div class="card-header-row">
             <span class="cat-seal">📖 互動電子書與閱讀</span>
-            <span class="scroll-no">卷之2</span>
+            <span class="scroll-no">卷之3</span>
           </div>
           <h2 class="app-title">閱讀競賽素養練習</h2>
           <p class="app-desc">《我家有個花・果・菜・園》、《妖怪藥局大拍賣》、《晶晶的桃花源記》與《班上養了一頭牛》各 50 題（共 200 題）由簡到難的國小中高年級閱讀素養選擇題整合在單一網頁程式中。每本書均依「基礎理解（1–15題）→ 進階推論（16–35題）→ 高階素養（36–50題）」編排並附有素養解析，支援分級挑戰、錯題自動收集複習、題號快速跳轉、鍵盤作答與音效開關。您可以直接點擊任一書本卡片的「開始闖關」或難度按鈕進行測驗，也可以點擊右上角的「題庫總覽」，在課堂上篩選難度與一鍵顯示解答來帶領全班共讀討論。</p>
@@ -1017,7 +1078,7 @@
         <div class="card-top">
           <div class="card-header-row">
             <span class="cat-seal">🎮 課堂遊戲與班級經營</span>
-            <span class="scroll-no">卷之3</span>
+            <span class="scroll-no">卷之4</span>
           </div>
           <h2 class="app-title">角角賽車</h2>
           <p class="app-desc">認識直角三角形、銳角三角形、鈍角三角形</p>
@@ -1039,7 +1100,7 @@
         <div class="card-top">
           <div class="card-header-row">
             <span class="cat-seal">📖 互動電子書與閱讀</span>
-            <span class="scroll-no">卷之4</span>
+            <span class="scroll-no">卷之5</span>
           </div>
           <h2 class="app-title">一起玩中學-3上期末複習</h2>
           <p class="app-desc">國語數學社會複習</p>
@@ -1061,7 +1122,7 @@
         <div class="card-top">
           <div class="card-header-row">
             <span class="cat-seal">🎮 課堂遊戲與班級經營</span>
-            <span class="scroll-no">卷之5</span>
+            <span class="scroll-no">卷之6</span>
           </div>
           <h2 class="app-title">數學24大挑戰</h2>
           <p class="app-desc">任意四個兩位數以內的數字，應用加減乘除得出24，即可過關。</p>
@@ -1083,7 +1144,7 @@
         <div class="card-top">
           <div class="card-header-row">
             <span class="cat-seal">🎮 課堂遊戲與班級經營</span>
-            <span class="scroll-no">卷之6</span>
+            <span class="scroll-no">卷之7</span>
           </div>
           <h2 class="app-title">翰林3上7-12國字注音找新家</h2>
           <p class="app-desc">以寄居蟹找新家的概念，來設計國字部件與注音聲母、韻母和幾聲也可以來找新家的複習遊戲。</p>
@@ -1105,7 +1166,7 @@
         <div class="card-top">
           <div class="card-header-row">
             <span class="cat-seal">🎮 課堂遊戲與班級經營</span>
-            <span class="scroll-no">卷之7</span>
+            <span class="scroll-no">卷之8</span>
           </div>
           <h2 class="app-title">三角形、四邊形俄羅斯方塊遊戲</h2>
           <p class="app-desc">透過遊戲方式讓孩子認識正方形、長方形、三角形和面積等概念。</p>
@@ -1127,7 +1188,7 @@
         <div class="card-top">
           <div class="card-header-row">
             <span class="cat-seal">🛠️ 教學工具與效率助手</span>
-            <span class="scroll-no">卷之8</span>
+            <span class="scroll-no">卷之9</span>
           </div>
           <h2 class="app-title">雙語功課表製作小幫手</h2>
           <p class="app-desc">可用拖拉的方式快速完成雙語功課表，可生成pdf檔案和圖片檔。</p>
@@ -1149,7 +1210,7 @@
         <div class="card-top">
           <div class="card-header-row">
             <span class="cat-seal">🎮 課堂遊戲與班級經營</span>
-            <span class="scroll-no">卷之9</span>
+            <span class="scroll-no">卷之10</span>
           </div>
           <h2 class="app-title">班級大屏獎勵按時交功課互動程式</h2>
           <p class="app-desc">可以配合班級人數增減寄居蟹，每天有按時繳交功課就可餵食一次，累積一定次數就可以升級寄居蟹的外殼。</p>
@@ -1171,7 +1232,7 @@
         <div class="card-top">
           <div class="card-header-row">
             <span class="cat-seal">🎬 影音動畫與音樂</span>
-            <span class="scroll-no">卷之10</span>
+            <span class="scroll-no">卷之11</span>
           </div>
           <h2 class="app-title">MV合成工作室</h2>
           <p class="app-desc">可以上傳音樂和srt檔歌詞，就可以自動生成字幕，也可以生成srt檔歌詞。可以上傳照片和影片，就可以生成1080PMV影片。</p>
@@ -1193,7 +1254,7 @@
         <div class="card-top">
           <div class="card-header-row">
             <span class="cat-seal">🛠️ 教學工具與效率助手</span>
-            <span class="scroll-no">卷之11</span>
+            <span class="scroll-no">卷之12</span>
           </div>
           <h2 class="app-title">評量結果分析表</h2>
           <p class="app-desc">各班老師個別輸入評量成績組距人數，即可自動加總統計全學年的人數，並自動生成反思修正。</p>
@@ -1215,7 +1276,7 @@
         <div class="card-top">
           <div class="card-header-row">
             <span class="cat-seal">📖 互動電子書與閱讀</span>
-            <span class="scroll-no">卷之12</span>
+            <span class="scroll-no">卷之13</span>
           </div>
           <h2 class="app-title">3D 互動電子書拍照製作工作站</h2>
           <p class="app-desc">手機拍照或匯入書頁照片即成 3D 翻頁電子書，內建保畫質智慧瘦身、抗反光增強、點擊局部放大，支援匯出純閱讀版或完整工作站單一離線 HTML。</p>
@@ -1283,11 +1344,46 @@
 
       <div class="sync-notice">
         <p>
-          <strong>📢 全網同步說明：</strong>您在瀏覽器中新增、編輯或移除的卷軸，會先儲存在您本機 <code>localStorage</code> 供即時預覽；若要讓<strong>所有人點開網址都同步看到最新內容</strong>，請務必點擊下方按鈕下載新版 <code>index.html</code>，並上傳覆蓋至您的 GitHub Pages 儲存庫。
+          <strong>📢 全網同步更新：</strong>新增或修改卷軸後，直接按「<strong>☁️ 一鍵直接更新到 GitHub</strong>」即可覆蓋線上 <code>index.html</code>（免下載、免改檔名，約 30–60 秒全網生效）；也可備用下載檔案。
         </p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-cinnabar btn-sm" id="export-html-btn">💾 匯出更新版 index.html（上傳 GitHub 才會全網同步）</button>
-          <button class="btn btn-sm" id="reset-default-btn" title="還原為預設內建清單">↺ 還原預設</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-cinnabar btn-sm" id="github-push-btn">☁️ 一鍵直接更新到 GitHub</button>
+          <button type="button" class="btn btn-sm" id="toggle-gh-config-btn">⚙️ GitHub 連線設定</button>
+          <button type="button" class="btn btn-sm" id="export-html-btn">💾 備用下載 index.html</button>
+          <button type="button" class="btn btn-sm" id="reset-default-btn" title="還原為預設內建清單">↺ 還原預設</button>
+        </div>
+        <div id="gh-status-msg" class="gh-status info"></div>
+
+        <div id="gh-config-panel" class="gh-config-box" style="display:none;">
+          <div style="font-size:12.5px;font-weight:700;color:var(--ink-main);">🔑 GitHub Fine-grained Token 設定（僅儲存在本機瀏覽器，絕對不會寫入匯出檔案）</div>
+          <div class="gh-config-grid">
+            <div class="form-group">
+              <label for="gh-owner">GitHub 帳號</label>
+              <input type="text" id="gh-owner" value="63cepaper-dev" placeholder="63cepaper-dev">
+            </div>
+            <div class="form-group">
+              <label for="gh-repo">儲庫名稱 (Repo)</label>
+              <input type="text" id="gh-repo" value="cailun-ai" placeholder="cailun-ai">
+            </div>
+            <div class="form-group">
+              <label for="gh-branch">分支</label>
+              <input type="text" id="gh-branch" value="main" placeholder="main">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="gh-token">Fine-grained Personal Access Token（僅需勾選此儲庫的 Contents: Read and write）</label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="password" id="gh-token" autocomplete="off" placeholder="貼上 github_pat_... 權杖" style="flex:1;min-width:0;">
+              <button type="button" class="btn btn-sm" id="toggle-gh-token-btn" title="顯示/隱藏 Token">👁️</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+            <span style="font-size:11.5px;color:var(--ink-muted);">申請路徑：GitHub → Settings → Developer settings → Fine-grained tokens</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm" id="clear-gh-token-btn" style="color:var(--cinnabar);">清除本機 Token</button>
+              <button type="button" class="btn btn-primary btn-sm" id="save-gh-config-btn">💾 儲存本機設定</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1316,7 +1412,7 @@
         </div>
         <div class="form-group full">
           <label for="f-desc">作品簡介與教學特色 *</label>
-          <textarea id="f-desc" rows="2" required="" placeholder="簡要說明這個程式能解決什麼教學或生活需求..." style="width: 258px; height: 155px;"></textarea>
+          <textarea id="f-desc" rows="3" required="" placeholder="簡要說明這個程式能解決什麼教學或生活需求..."></textarea>
         </div>
         <div class="form-group full" style="flex-direction:row;justify-content:flex-end;gap:8px;">
           <button type="button" class="btn btn-sm" id="cancel-edit-btn" style="display:none;">取消編輯</button>
@@ -1330,7 +1426,18 @@
         </div>
         <div class="manage-list" id="manage-list"><div class="manage-item">
       <div class="manage-item-info">
-        <strong>1. 墨羽行-互動電子漫畫</strong>
+        <strong>1. 水啦！期末評語工坊</strong>
+        <span>🛠️ 教學工具與效率助手 ｜ https://63cepaper-dev.github.io/shuila-comments/</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" data-act="up" title="上移">▲</button>
+        <button type="button" class="btn btn-sm" data-act="down" title="下移">▼</button>
+        <button type="button" class="btn btn-sm" data-act="edit">✏️ 編輯</button>
+        <button type="button" class="btn btn-sm" style="color:var(--cinnabar);" data-act="del">🗑️</button>
+      </div>
+    </div><div class="manage-item">
+      <div class="manage-item-info">
+        <strong>2. 墨羽行-互動電子漫畫</strong>
         <span>📖 互動電子書與閱讀 ｜ https://63cepaper-dev.github.io/moyu_xing1-3/index.html</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1341,7 +1448,7 @@
       </div>
     </div><div class="manage-item">
       <div class="manage-item-info">
-        <strong>2. 閱讀競賽素養練習</strong>
+        <strong>3. 閱讀競賽素養練習</strong>
         <span>📖 互動電子書與閱讀 ｜ https://63cepaper-dev.github.io/read-test-3/</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1352,7 +1459,7 @@
       </div>
     </div><div class="manage-item">
       <div class="manage-item-info">
-        <strong>3. 角角賽車</strong>
+        <strong>4. 角角賽車</strong>
         <span>🎮 課堂遊戲與班級經營 ｜ https://63cepaper-dev.github.io/triange-racing/</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1363,7 +1470,7 @@
       </div>
     </div><div class="manage-item">
       <div class="manage-item-info">
-        <strong>4. 一起玩中學-3上期末複習</strong>
+        <strong>5. 一起玩中學-3上期末複習</strong>
         <span>📖 互動電子書與閱讀 ｜ https://63cepaper-dev.github.io/play-to-learn-312/</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1374,7 +1481,7 @@
       </div>
     </div><div class="manage-item">
       <div class="manage-item-info">
-        <strong>5. 數學24大挑戰</strong>
+        <strong>6. 數學24大挑戰</strong>
         <span>🎮 課堂遊戲與班級經營 ｜ https://63cepaper-dev.github.io/math24/</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1385,7 +1492,7 @@
       </div>
     </div><div class="manage-item">
       <div class="manage-item-info">
-        <strong>6. 翰林3上7-12國字注音找新家</strong>
+        <strong>7. 翰林3上7-12國字注音找新家</strong>
         <span>🎮 課堂遊戲與班級經營 ｜ https://63cepaper-dev.github.io/-/?room=TW_G3_CRAB&amp;openExternalBrowser=1</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1396,7 +1503,7 @@
       </div>
     </div><div class="manage-item">
       <div class="manage-item-info">
-        <strong>7. 三角形、四邊形俄羅斯方塊遊戲</strong>
+        <strong>8. 三角形、四邊形俄羅斯方塊遊戲</strong>
         <span>🎮 課堂遊戲與班級經營 ｜ https://63cepaper-dev.github.io/Tetris/</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1407,7 +1514,7 @@
       </div>
     </div><div class="manage-item">
       <div class="manage-item-info">
-        <strong>8. 雙語功課表製作小幫手</strong>
+        <strong>9. 雙語功課表製作小幫手</strong>
         <span>🛠️ 教學工具與效率助手 ｜ https://63cepaper-dev.github.io/ymps-class-schedule/</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1418,7 +1525,7 @@
       </div>
     </div><div class="manage-item">
       <div class="manage-item-info">
-        <strong>9. 班級大屏獎勵按時交功課互動程式</strong>
+        <strong>10. 班級大屏獎勵按時交功課互動程式</strong>
         <span>🎮 課堂遊戲與班級經營 ｜ https://63cepaper-dev.github.io/hermit-crab/</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1429,7 +1536,7 @@
       </div>
     </div><div class="manage-item">
       <div class="manage-item-info">
-        <strong>10. MV合成工作室</strong>
+        <strong>11. MV合成工作室</strong>
         <span>🎬 影音動畫與音樂 ｜ https://63cepaper-dev.github.io/ymps-mv/</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1440,7 +1547,7 @@
       </div>
     </div><div class="manage-item">
       <div class="manage-item-info">
-        <strong>11. 評量結果分析表</strong>
+        <strong>12. 評量結果分析表</strong>
         <span>🛠️ 教學工具與效率助手 ｜ https://63cepaper-dev.github.io/ymps-grade-analyzer/</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1451,7 +1558,7 @@
       </div>
     </div><div class="manage-item">
       <div class="manage-item-info">
-        <strong>12. 3D 互動電子書拍照製作工作站</strong>
+        <strong>13. 3D 互動電子書拍照製作工作站</strong>
         <span>📖 互動電子書與閱讀 ｜ https://63cepaper-dev.github.io/E-book/</span>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -1465,10 +1572,19 @@
     </div>
   </div>
 
-  <div id="toast" class="">💾 已匯出最新 index.html，上傳覆蓋 GitHub Pages 即可全網同步！</div>
+  <div id="toast" class=""></div>
 
 <script>
 const APPS_DATA = [
+  {
+    "title": "水啦！期末評語工坊",
+    "category": "教學工具與效率助手",
+    "url": "https://63cepaper-dev.github.io/shuila-comments/",
+    "tags": [
+      "AI 協作"
+    ],
+    "desc": "《水啦！期末評語工坊》 是一款專為國小三、四年級（兩年四學期）設計的互動式期末評語網頁系統，結合「學生品格自評」、「日本動漫角色特質」與「班詩期許」，協助導師高效率產出兼具溫度、鼓勵與建設性的個人化評語。\n核心特色\n * 兩年四學期階梯式語境：內建三上、三下、四上、四下四個學期切換，依不同成長階段自動調整開頭與祝福語氣，後台並自動顯示過往學期紀錄，避免連續四學期評語重複。\n * 九大品格與態度自評指標：涵蓋「學習態度、服務工作敬業精神、整潔工作敬業精神」三大核心，以及「愛整潔、守秩序、有禮貌、勤學習、敬愛人、做環保」六大日常行為指標，並支援老師於後台點擊微調與補充個人觀察。\n * 零爭議日本動漫與寶可夢多選：精選國小三年級喜愛的零爭議日本動漫與寶可夢角色（男女生各 5 個），角色與欣賞特質皆支援複選、自行輸入多個及隨時刪除，讓孩子自然說出心中的學習榜樣。\n * 班詩期許自動融入與 200 字精準控管：依學生性別自動將男生「喬柏威彥與聰睿」與女生「蘭芷婷潔又新穎」的班詩意涵融入評語，嚴格控制在 200 字以內，並提供一鍵「換個寫法」確保全班句型多元不雷同。\n * 學生保密送出，保留期末驚喜：學生填完送出後僅顯示感謝完成畫面，完全看不到生成的評語；老師後台設有密碼保護（預設 306，可自訂），並提供 QR Code 與專屬學生連結，全班 28 位學生可同時以平板填寫、透過雲端免帳號自動同步回後台。\n * 依座號自動彙整，手機電腦皆可直接下載：後台自動按座號 1→28 排序，提供校務系統用 CSV（Excel 直開）、純文字檔（.txt）、一鍵複製逐行純評語（方便整欄貼上），以及 4 學期完整 JSON 備份還原。"
+  },
   {
     "title": "墨羽行-互動電子漫畫",
     "category": "互動電子書與閱讀",
@@ -2218,33 +2334,209 @@ document.getElementById("reset-default-btn").addEventListener("click", () => {
   showToast("↺ 已還原為預設作品清單");
 });
 
-document.getElementById("export-html-btn").addEventListener("click", () => {
+const GH_CONFIG_KEY = "cailun_github_sync_cfg_v1";
+
+function loadGhConfig() {
+  let cfg = { owner: "63cepaper-dev", repo: "cailun-ai", branch: "main", token: "" };
+  try {
+    const raw = localStorage.getItem(GH_CONFIG_KEY);
+    if (raw) cfg = { ...cfg, ...JSON.parse(raw) };
+  } catch (e) {}
+  document.getElementById("gh-owner").value = cfg.owner || "63cepaper-dev";
+  document.getElementById("gh-repo").value = cfg.repo || "cailun-ai";
+  document.getElementById("gh-branch").value = cfg.branch || "main";
+  document.getElementById("gh-token").value = cfg.token || "";
+  return cfg;
+}
+
+function saveGhConfig() {
+  const cfg = {
+    owner: document.getElementById("gh-owner").value.trim() || "63cepaper-dev",
+    repo: document.getElementById("gh-repo").value.trim() || "cailun-ai",
+    branch: document.getElementById("gh-branch").value.trim() || "main",
+    token: document.getElementById("gh-token").value.trim()
+  };
+  try {
+    localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
+  } catch (e) {}
+  return cfg;
+}
+
+function setGhStatus(msg, type = "info") {
+  const el = document.getElementById("gh-status-msg");
+  el.textContent = msg;
+  el.className = `gh-status ${type}`;
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+function buildCleanUpdatedHtml() {
+  // Temporarily hide modals and clear sensitive inputs/status so they are NEVER serialized into index.html
+  const wasStudioOpen = studioModal.classList.contains("open");
+  const ghPanel = document.getElementById("gh-config-panel");
+  const wasGhOpen = ghPanel.style.display !== "none";
+  const savedToken = document.getElementById("gh-token").value;
+  const savedStatus = document.getElementById("gh-status-msg").textContent;
+  const savedToast = toastEl.textContent;
+
   studioModal.classList.remove("open");
   qrModal.classList.remove("open");
   authModal.classList.remove("open");
+  ghPanel.style.display = "none";
+  document.getElementById("gh-token").value = "";
+  document.getElementById("gh-token").removeAttribute("value");
+  document.getElementById("gh-status-msg").textContent = "";
+  toastEl.classList.remove("show");
+  toastEl.textContent = "";
 
-  setTimeout(() => {
-    const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    const serializedApps = JSON.stringify(apps, null, 2).replace(/<\/script/gi, "<\\/script");
-    const targetRegex = /const APPS_DATA = \[[\s\S]*?\];/;
+  const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 
-    if (!targetRegex.test(rawHtml)) {
-      showToast("⚠️ 匯出資料置換失敗");
-      return;
+  // Restore UI state immediately
+  document.getElementById("gh-token").value = savedToken;
+  document.getElementById("gh-status-msg").textContent = savedStatus;
+  toastEl.textContent = savedToast;
+  if (wasGhOpen) ghPanel.style.display = "flex";
+  if (wasStudioOpen) studioModal.classList.add("open");
+
+  const serializedApps = JSON.stringify(apps, null, 2).replace(/<\/script/gi, "<\\/script");
+  const targetRegex = /const APPS_DATA = \[[\s\S]*?\];/;
+  if (!targetRegex.test(rawHtml)) return null;
+
+  const updatedHtml = rawHtml.replace(targetRegex, `const APPS_DATA = ${serializedApps};`);
+  // Extra safety guard: ensure token is never present in generated HTML
+  if (savedToken && savedToken.length > 8 && updatedHtml.includes(savedToken)) {
+    return null;
+  }
+  return updatedHtml;
+}
+
+document.getElementById("toggle-gh-config-btn").addEventListener("click", () => {
+  const panel = document.getElementById("gh-config-panel");
+  panel.style.display = panel.style.display === "none" ? "flex" : "none";
+});
+
+document.getElementById("toggle-gh-token-btn").addEventListener("click", () => {
+  const inp = document.getElementById("gh-token");
+  const btn = document.getElementById("toggle-gh-token-btn");
+  if (inp.type === "password") {
+    inp.type = "text";
+    btn.textContent = "🙈";
+  } else {
+    inp.type = "password";
+    btn.textContent = "👁️";
+  }
+});
+
+document.getElementById("save-gh-config-btn").addEventListener("click", () => {
+  saveGhConfig();
+  setGhStatus("✅ 已儲存 GitHub 連線設定於本機！現在可以直接按「☁️ 一鍵直接更新到 GitHub」。", "ok");
+  showToast("✅ GitHub 連線設定已存於本機");
+});
+
+document.getElementById("clear-gh-token-btn").addEventListener("click", () => {
+  document.getElementById("gh-token").value = "";
+  saveGhConfig();
+  setGhStatus("已清除本機儲存的 GitHub Token。", "info");
+  showToast("已清除本機 Token");
+});
+
+document.getElementById("github-push-btn").addEventListener("click", async () => {
+  const cfg = saveGhConfig();
+  if (!cfg.token) {
+    document.getElementById("gh-config-panel").style.display = "flex";
+    setGhStatus("⚠️ 請先在下方貼上您的 GitHub Fine-grained Token（僅需設定一次）。", "err");
+    document.getElementById("gh-token").focus();
+    return;
+  }
+
+  const pushBtn = document.getElementById("github-push-btn");
+  const origLabel = pushBtn.textContent;
+  pushBtn.disabled = true;
+  pushBtn.textContent = "⏳ 正在同步更新至 GitHub...";
+  setGhStatus("正在連線 GitHub 取得最新檔案版本...", "info");
+
+  try {
+    const updatedHtml = buildCleanUpdatedHtml();
+    if (!updatedHtml) {
+      throw new Error("無法產生安全更新檔，請改用備用下載。");
     }
 
-    const updatedHtml = rawHtml.replace(targetRegex, `const APPS_DATA = ${serializedApps};`);
-    const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "index.html";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    showToast("💾 已匯出最新 index.html，上傳覆蓋 GitHub Pages 即可全網同步！");
-  }, 100);
+    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/index.html`;
+    const headers = {
+      "Authorization": `Bearer ${cfg.token}`,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+
+    // Step 1: Get current file SHA
+    let sha = undefined;
+    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers, cache: "no-store" });
+    if (getRes.ok) {
+      const meta = await getRes.json();
+      sha = meta.sha;
+    } else if (getRes.status === 401 || getRes.status === 403) {
+      throw new Error("Token 驗證失敗或權限不足（請確認已開啟此儲庫的 Contents: Read and write）。");
+    } else if (getRes.status !== 404) {
+      throw new Error(`讀取 GitHub 失敗（代碼 ${getRes.status}）。`);
+    }
+
+    setGhStatus("正在寫入新版 index.html 至 GitHub Pages...", "info");
+
+    // Step 2: PUT updated index.html
+    const putBody = {
+      message: `更新蔡倫AI卷軸清單（共 ${apps.length} 件）`,
+      content: utf8ToBase64(updatedHtml),
+      branch: cfg.branch
+    };
+    if (sha) putBody.sha = sha;
+
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify(putBody)
+    });
+
+    if (!putRes.ok) {
+      const errData = await putRes.json().catch(() => ({}));
+      throw new Error(errData.message || `推送失敗（代碼 ${putRes.status}）`);
+    }
+
+    const nowStr = new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });
+    setGhStatus(`🎉 已於 ${nowStr} 成功覆蓋 GitHub 上的 index.html！約 30～60 秒後全網自動更新。`, "ok");
+    showToast("☁️ 已成功一鍵更新到 GitHub！");
+  } catch (err) {
+    setGhStatus(`❌ 更新失敗：${err.message}`, "err");
+    showToast("⚠️ GitHub 更新失敗，請查看提示訊息");
+  } finally {
+    pushBtn.disabled = false;
+    pushBtn.textContent = origLabel;
+  }
+});
+
+document.getElementById("export-html-btn").addEventListener("click", () => {
+  const updatedHtml = buildCleanUpdatedHtml();
+  if (!updatedHtml) {
+    showToast("⚠️ 匯出資料置換失敗");
+    return;
+  }
+  const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "index.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast("💾 已匯出最新 index.html（不含任何私密 Token）！");
 });
 
 document.getElementById("search-input").addEventListener("input", (e) => {
@@ -2259,6 +2551,7 @@ function refreshAll() {
 }
 
 loadApps();
+loadGhConfig();
 refreshAll();
 </script>
 
